@@ -1,0 +1,3567 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Algorithm Quest: The City of Logic — Learn. Play. Think.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            electric: '#398BFF',
+            cyber: '#35D6E8',
+            violet: '#8B70F5',
+            lavender: '#E9E5FF',
+            lightblue: '#E7F5FF',
+            navy: '#172B4D',
+          },
+          animation: {
+            'float': 'float 3.5s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 2.5s infinite',
+            'slide-up': 'slideUp 0.35s ease-out forwards',
+            'pop': 'popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { boxShadow: '0 0 0 0 rgba(57, 139, 255, 0.4)' },
+              '50%': { boxShadow: '0 0 0 12px rgba(57, 139, 255, 0)' },
+            },
+            slideUp: {
+              '0%': { opacity: '0', transform: 'translateY(14px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            popIn: {
+              '0%': { opacity: '0', transform: 'scale(0.92)' },
+              '100%': { opacity: '1', transform: 'scale(1)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #F4F9FF 0%, #E7F5FF 48%, #EFEAFF 100%);
+      color: #172B4D;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Subtle futuristic blueprint grid */
+    .tech-grid-bg {
+      background-image: 
+        linear-gradient(to right, rgba(57, 139, 255, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(57, 139, 255, 0.07) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 12px 32px -6px rgba(23, 43, 77, 0.09), 0 2px 6px rgba(57, 139, 255, 0.06);
+    }
+
+    .holo-card {
+      background: linear-gradient(145deg, rgba(255,255,255,0.95) 0%, rgba(231,245,255,0.85) 100%);
+      border: 1.5px solid rgba(53, 214, 232, 0.45);
+      box-shadow: 0 8px 24px rgba(53, 214, 232, 0.14);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #398BFF 0%, #35D6E8 100%);
+      color: #FFFFFF;
+      box-shadow: 0 6px 20px rgba(57, 139, 255, 0.35);
+      transition: all 0.2s ease;
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(57, 139, 255, 0.45);
+      filter: brightness(1.04);
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-violet {
+      background: linear-gradient(135deg, #8B70F5 0%, #398BFF 100%);
+      color: #FFFFFF;
+      box-shadow: 0 6px 20px rgba(139, 112, 245, 0.35);
+      transition: all 0.2s ease;
+    }
+    .btn-violet:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(139, 112, 245, 0.45);
+      filter: brightness(1.04);
+    }
+
+    /* Basketball Arc Animation */
+    @keyframes shootLeftToRight {
+      0%   { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+      45%  { transform: translate(175px, -115px) scale(1.15) rotate(180deg); }
+      85%  { transform: translate(335px, -22px) scale(0.85) rotate(320deg); }
+      100% { transform: translate(335px, 24px) scale(0.75) rotate(360deg); opacity: 0; }
+    }
+    @keyframes shootRightToLeft {
+      0%   { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+      45%  { transform: translate(-175px, -115px) scale(1.15) rotate(-180deg); }
+      85%  { transform: translate(-335px, -22px) scale(0.85) rotate(-320deg); }
+      100% { transform: translate(-335px, 24px) scale(0.75) rotate(-360deg); opacity: 0; }
+    }
+    .animate-shot-blue {
+      animation: shootLeftToRight 0.95s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+    .animate-shot-purple {
+      animation: shootRightToLeft 0.95s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+  </style>
+</head>
+<body class="tech-grid-bg flex flex-col">
+
+  <!-- TOP HUD NAVBAR (Visible after Landing) -->
+  <header id="hud-navbar" class="hidden sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-blue-100 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <button onclick="navigate('dashboard')" class="flex items-center gap-2.5 text-left group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-electric via-cyber to-violet p-0.5 shadow-md">
+          <div class="w-full h-full bg-white rounded-[10px] flex items-center justify-center">
+            <svg class="w-6 h-6 text-electric group-hover:rotate-12 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/>
+              <circle cx="12" cy="12" r="3" fill="#35D6E8" stroke="none"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <span class="font-extrabold text-navy text-sm sm:text-base tracking-tight block leading-none">LOGIC CITY</span>
+          <span class="text-[11px] font-mono font-bold text-electric">Learn. Play. Think.</span>
+        </div>
+      </button>
+
+      <!-- Player Profile Pill -->
+      <div class="hidden md:flex items-center gap-3 bg-lightblue/80 px-4 py-1.5 rounded-full border border-blue-200/80 text-xs">
+        <span class="flex items-center gap-1.5 font-bold text-navy">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="hud-player-name">Explorer</span>
+        </span>
+        <span class="text-blue-300">|</span>
+        <span class="font-mono font-bold text-electric"><span id="hud-total-score">0</span> PTS</span>
+        <span class="text-blue-300">|</span>
+        <span class="font-bold text-violet">🏅 <span id="hud-badge-count">0</span>/5 Badge</span>
+      </div>
+
+      <!-- Navigation Actions -->
+      <div class="flex items-center gap-2">
+        <button onclick="navigate('dashboard')" class="px-3 py-2 rounded-xl bg-lightblue hover:bg-blue-100 text-navy font-bold text-xs transition flex items-center gap-1.5" title="Peta Logic City">
+          <span>🗺️</span><span class="hidden sm:inline">Peta Kota</span>
+        </button>
+        <button onclick="navigate('curriculum')" class="px-3 py-2 rounded-xl bg-cyan-50 hover:bg-cyan-100 text-cyan-900 border border-cyan-200 font-bold text-xs transition flex items-center gap-1.5" title="Info Kurikulum & CP 2025">
+          <span>📋</span><span class="hidden sm:inline">Info CP</span>
+        </button>
+        <button onclick="navigate('multiplayer')" class="px-3 py-2 rounded-xl bg-lavender hover:bg-purple-200/70 text-navy font-bold text-xs transition flex items-center gap-1.5" title="Battle Arena (Khusus Guru)">
+          <span>🔒</span><span class="hidden sm:inline">Arena Guru</span>
+        </button>
+        <button onclick="navigate('achievements')" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-xs transition flex items-center gap-1.5" title="Pencapaian">
+          <span>🏆</span><span class="hidden sm:inline">Badge</span>
+        </button>
+        <button onclick="toggleBGM()" id="bgm-toggle-btn" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy text-xs font-bold transition" title="Musik Latar Santai">
+          🎵
+        </button>
+        <button onclick="toggleSound()" id="sound-toggle-btn" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy text-xs font-bold transition" title="Suara Efek">
+          🔊
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <!-- MODAL OVERLAY (HOW TO PLAY / CONFIRMATIONS) -->
+  <div id="modal-overlay" class="hidden fixed inset-0 z-50 bg-navy/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="modal-content" class="glass-panel rounded-3xl max-w-lg w-full p-6 sm:p-8 animate-pop"></div>
+  </div>
+
+  <!-- MAIN VIEWPORT -->
+  <main id="app-viewport" class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- Dynamic Screens Rendered Here -->
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-blue-200/60 bg-white/50 py-4 px-4 text-center text-xs text-slate-500">
+    <p><strong class="text-navy">Algorithm Quest: The City of Logic</strong> • Media Pembelajaran Interaktif Informatika SMA/MA Kelas X • <span class="text-electric font-mono font-bold">Learn. Play. Think.</span></p>
+  </footer>
+
+  <script>
+    /* ============================================================================
+       1. WEB AUDIO SYNTHESIZER (NO EXTERNAL AUDIO FILES REQUIRED)
+       ============================================================================ */
+    const SoundFX = {
+      enabled: true,
+      bgmEnabled: true,
+      bgmTimer: null,
+      bgmStep: 0,
+      ctx: null,
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      },
+      playTone(freq, type = 'sine', duration = 0.15, vol = 0.12) {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(vol, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration);
+        } catch (e) {}
+      },
+      playBGMNote(freq, duration = 1.4, vol = 0.025) {
+        if (!this.bgmEnabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(vol, now + 0.18);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration);
+        } catch (e) {}
+      },
+      startBGM() {
+        if (!this.bgmEnabled || this.bgmTimer) return;
+        // Relaxing ambient pentatonic lo-fi progression (Cmaj7 - Am7 - Fmaj7 - G6)
+        const progression = [
+          [261.63, 329.63, 392.00, 493.88], // Cmaj7
+          [220.00, 261.63, 329.63, 392.00], // Am7
+          [174.61, 220.00, 261.63, 329.63], // Fmaj7
+          [196.00, 246.94, 293.66, 329.63]  // G6
+        ];
+        const playStep = () => {
+          if (!this.bgmEnabled) return;
+          const chordIdx = Math.floor(this.bgmStep / 4) % progression.length;
+          const noteIdx = this.bgmStep % 4;
+          const chord = progression[chordIdx];
+          if (noteIdx === 0) {
+            // Soft warm pad root + fifth
+            this.playBGMNote(chord[0] * 0.5, 2.8, 0.022);
+            this.playBGMNote(chord[2], 2.4, 0.014);
+          }
+          // Gentle melody bell arpeggio
+          this.playBGMNote(chord[noteIdx], 1.3, 0.018);
+          this.bgmStep++;
+        };
+        playStep();
+        this.bgmTimer = setInterval(playStep, 850);
+      },
+      stopBGM() {
+        if (this.bgmTimer) {
+          clearInterval(this.bgmTimer);
+          this.bgmTimer = null;
+        }
+      },
+      click() { this.playTone(540, 'sine', 0.08, 0.08); },
+      correct() {
+        this.playTone(523.25, 'triangle', 0.14, 0.14);
+        setTimeout(() => this.playTone(659.25, 'triangle', 0.16, 0.14), 85);
+        setTimeout(() => this.playTone(783.99, 'triangle', 0.24, 0.15), 170);
+      },
+      wrong() {
+        this.playTone(260, 'triangle', 0.18, 0.12);
+        setTimeout(() => this.playTone(195, 'triangle', 0.26, 0.12), 130);
+      },
+      levelUp() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          setTimeout(() => this.playTone(f, 'triangle', 0.22, 0.15), i * 100);
+        });
+      },
+      swish() {
+        this.playTone(440, 'sine', 0.12, 0.12);
+        setTimeout(() => this.playTone(880, 'triangle', 0.25, 0.15), 250);
+      }
+    };
+
+    function toggleSound() {
+      SoundFX.enabled = !SoundFX.enabled;
+      const btn = document.getElementById('sound-toggle-btn');
+      if (btn) btn.textContent = SoundFX.enabled ? '🔊' : '🔇';
+      showToast(SoundFX.enabled ? 'Efek suara diaktifkan' : 'Efek suara dimatikan', 'info');
+    }
+
+    function toggleBGM() {
+      SoundFX.bgmEnabled = !SoundFX.bgmEnabled;
+      const btn = document.getElementById('bgm-toggle-btn');
+      if (btn) btn.textContent = SoundFX.bgmEnabled ? '🎵' : '🔕';
+      if (SoundFX.bgmEnabled) {
+        SoundFX.startBGM();
+        showToast('Musik latar santai diaktifkan', 'info');
+      } else {
+        SoundFX.stopBGM();
+        showToast('Musik latar dimatikan', 'info');
+      }
+    }
+
+    // Start relaxing background music automatically on first user gesture
+    ['pointerdown', 'keydown'].forEach(evt => {
+      window.addEventListener(evt, () => {
+        if (SoundFX.bgmEnabled && !SoundFX.bgmTimer) {
+          SoundFX.startBGM();
+        }
+      }, { once: true });
+    });
+
+    /* ============================================================================
+       2. CHARACTER SVG AVATAR GENERATOR (CONSISTENT SCI-FI CAST)
+       ============================================================================ */
+    function renderCharacterSVG(charId, expression = 'normal', sizeClass = 'w-28 h-28') {
+      const eyeHappy = expression === 'happy';
+      const eyeAlert = expression === 'alert';
+
+      if (charId === 'riko') {
+        // RIKO: Friendly Cyan/Blue Technician Robot
+        return `
+          <svg class="${sizeClass} drop-shadow-md" viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="60" r="54" fill="#E7F5FF" stroke="#35D6E8" stroke-width="3"/>
+            <!-- Antenna -->
+            <line x1="60" y1="12" x2="60" y2="26" stroke="#398BFF" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="60" cy="10" r="5" fill="${eyeAlert ? '#F43F5E' : '#35D6E8'}"/>
+            <!-- Ear Pods -->
+            <rect x="20" y="46" width="10" height="24" rx="5" fill="#398BFF"/>
+            <rect x="90" y="46" width="10" height="24" rx="5" fill="#398BFF"/>
+            <!-- Robot Head -->
+            <rect x="28" y="26" width="64" height="54" rx="18" fill="#FFFFFF" stroke="#398BFF" stroke-width="3.5"/>
+            <!-- Visor Screen -->
+            <rect x="35" y="35" width="50" height="32" rx="10" fill="#172B4D"/>
+            <!-- Eyes -->
+            ${eyeHappy ? `
+              <path d="M43 50 Q48 42 53 50" stroke="#35D6E8" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+              <path d="M67 50 Q72 42 77 50" stroke="#35D6E8" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+            ` : `
+              <circle cx="48" cy="49" r="5" fill="${eyeAlert ? '#FBBF24' : '#35D6E8'}"/>
+              <circle cx="72" cy="49" r="5" fill="${eyeAlert ? '#FBBF24' : '#35D6E8'}"/>
+            `}
+            <!-- Smile -->
+            <path d="M52 58 Q60 64 68 58" stroke="#35D6E8" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <!-- Torso -->
+            <path d="M38 84 C38 78, 82 78, 82 84 L86 104 L34 104 Z" fill="#398BFF"/>
+            <rect x="50" y="88" width="20" height="10" rx="4" fill="#35D6E8"/>
+          </svg>`;
+      }
+
+      if (charId === 'veya') {
+        // VEYA: Sharp Violet/Navy Cyber Gatekeeper
+        return `
+          <svg class="${sizeClass} drop-shadow-md" viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="60" r="54" fill="#E9E5FF" stroke="#8B70F5" stroke-width="3"/>
+            <!-- Hair Back -->
+            <path d="M32 54 C32 24, 88 24, 88 54 L92 86 L28 86 Z" fill="#172B4D"/>
+            <!-- Face -->
+            <rect x="38" y="34" width="44" height="46" rx="18" fill="#FFE8D6"/>
+            <!-- Cyber Visor Band -->
+            <path d="M35 44 L85 44 L81 53 L39 53 Z" fill="#8B70F5" opacity="0.88"/>
+            <!-- Eyes -->
+            <circle cx="49" cy="49" r="3.5" fill="#FFFFFF"/>
+            <circle cx="71" cy="49" r="3.5" fill="#FFFFFF"/>
+            <!-- Mouth -->
+            <path d="${eyeHappy ? 'M53 66 Q60 72 67 66' : 'M54 67 L66 67'}" stroke="#172B4D" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Armor Collar -->
+            <path d="M32 86 L60 78 L88 86 L94 106 L26 106 Z" fill="#8B70F5"/>
+            <polygon points="60,82 66,92 60,102 54,92" fill="#35D6E8"/>
+          </svg>`;
+      }
+
+      if (charId === 'kiro') {
+        // KIRO: Energetic Cyan/Blue Automation Mechanic
+        return `
+          <svg class="${sizeClass} drop-shadow-md" viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="60" r="54" fill="#E7F5FF" stroke="#398BFF" stroke-width="3"/>
+            <!-- Face -->
+            <rect x="38" y="36" width="44" height="44" rx="16" fill="#FFD8BE"/>
+            <!-- Spiky Hair + Goggles -->
+            <path d="M34 42 C34 22, 86 22, 86 42 Z" fill="#172B4D"/>
+            <rect x="36" y="28" width="48" height="12" rx="6" fill="#398BFF"/>
+            <circle cx="49" cy="34" r="5" fill="#35D6E8" stroke="#FFFFFF" stroke-width="2"/>
+            <circle cx="71" cy="34" r="5" fill="#35D6E8" stroke="#FFFFFF" stroke-width="2"/>
+            <!-- Eyes -->
+            <circle cx="49" cy="54" r="3.5" fill="#172B4D"/>
+            <circle cx="71" cy="54" r="3.5" fill="#172B4D"/>
+            <!-- Confident Grin -->
+            <path d="M51 67 Q60 74 69 67" stroke="#172B4D" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <!-- Jacket -->
+            <path d="M30 86 L90 86 L94 106 L26 106 Z" fill="#172B4D"/>
+            <rect x="46" y="86" width="28" height="20" fill="#35D6E8"/>
+          </svg>`;
+      }
+
+      // ARUNA: Chief System Architect of Logic City
+      return `
+        <svg class="${sizeClass} drop-shadow-md" viewBox="0 0 120 120" fill="none">
+          <circle cx="60" cy="60" r="54" fill="#F3E8FF" stroke="#35D6E8" stroke-width="3"/>
+          <!-- Hair -->
+          <circle cx="60" cy="48" r="28" fill="#2D3748"/>
+          <!-- Face -->
+          <rect x="39" y="35" width="42" height="45" rx="18" fill="#FFE4D0"/>
+          <!-- Hologram Crown / Headset -->
+          <path d="M36 42 Q60 26 84 42" stroke="#35D6E8" stroke-width="3.5" fill="none"/>
+          <circle cx="60" cy="27" r="4" fill="#8B70F5"/>
+          <!-- Glasses -->
+          <rect x="42" y="48" width="14" height="10" rx="3" stroke="#398BFF" stroke-width="2" fill="rgba(53,214,232,0.15)"/>
+          <rect x="64" y="48" width="14" height="10" rx="3" stroke="#398BFF" stroke-width="2" fill="rgba(53,214,232,0.15)"/>
+          <line x1="56" y1="53" x2="64" y2="53" stroke="#398BFF" stroke-width="2"/>
+          <!-- Smile -->
+          <path d="M53 67 Q60 72 67 67" stroke="#172B4D" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <!-- Architect Coat -->
+          <path d="M30 85 L90 85 L95 106 L25 106 Z" fill="#FFFFFF" stroke="#8B70F5" stroke-width="2.5"/>
+          <line x1="60" y1="85" x2="60" y2="106" stroke="#398BFF" stroke-width="2.5"/>
+        </svg>`;
+    }
+
+    /* ============================================================================
+       3. CURRICULUM, STORY DIALOGUES, MISSIONS & 40-QUESTION BANK
+       ============================================================================ */
+    const DISTRICTS = [
+      {
+        id: 1,
+        name: "Sequence District",
+        subtitle: "Algoritma & Struktur Sekuensial",
+        characterId: "riko",
+        characterName: "RIKO",
+        characterRole: "Robot Teknisi Inti Kota",
+        badgeId: "seq_master",
+        badgeName: "Sequence Master",
+        badgeIcon: "⚙️",
+        themeColor: "electric",
+        summary: "Memahami pengertian algoritma, struktur sekuensial, karakteristik instruksi berurutan, dan penerapannya.",
+        story: [
+          {
+            expr: "alert",
+            speaker: "RIKO",
+            text: "Bip-bop! Selamat datang di Sequence District! Aku RIKO. Pusat pembangkit energi distrik ini baru saja mengalami gangguan karena urutan instruksi sistemnya teracak!",
+            visual: {
+              slideNum: "SLIDE 1 • MASALAH UTAMA",
+              title: "STATUS SISTEM: SEQUENCE DISTRICT",
+              badge: "GANGGUAN URUTAN",
+              points: [
+                { icon: "⚠️", head: "Kesalahan Urutan", desc: "Turbin dinyalakan SEBELUM katup bahan bakar dibuka." },
+                { icon: "🛑", head: "Dampak Sistem", desc: "Generator otomatis mati karena langkah awal terlewat." }
+              ],
+              example: "Salah: [Nyalakan Turbin] ➔ [Buka Katup] ❌  |  Benar: [Buka Katup] ➔ [Nyalakan Turbin] ✅",
+              takeaway: "Urutan langkah yang salah membuat sistem gagal berjalan meskipun semua perintahnya ada."
+            }
+          },
+          {
+            expr: "normal",
+            speaker: "RIKO",
+            text: "Untuk memperbaikinya, kamu harus memahami konsep ALGORITMA. Dalam Informatika, algoritma adalah urutan langkah-langkah logis dan sistematis untuk menyelesaikan suatu masalah.",
+            visual: {
+              slideNum: "SLIDE 2 • KONSEP INTI",
+              title: "APA ITU ALGORITMA?",
+              badge: "4 CIRI UTAMA",
+              points: [
+                { icon: "🧠", head: "Logis & Sistematis", desc: "Langkah disusun masuk akal, terstruktur, dan berurutan dari awal sampai akhir." },
+                { icon: "🎯", head: "Definiteness (Jelas)", desc: "Setiap instruksi tegas, terukur, dan tidak menimbulkan makna ganda (ambigu)." },
+                { icon: "🏁", head: "Finiteness (Terbatas)", desc: "Wajib memiliki titik berhenti setelah sejumlah langkah terbatas." },
+                { icon: "📦", head: "Input ➔ Proses ➔ Output", desc: "Menerima data masukan (Input), mengolahnya (Proses), dan menghasilkan solusi (Output)." }
+              ],
+              example: "Contoh Pseudocode: 1) Input sisi  2) Luas = sisi × sisi  3) Cetak Luas  4) Selesai",
+              takeaway: "Algoritma = Langkah Jelas + Terurut + Ada Batas Akhir + Menghasilkan Solusi."
+            }
+          },
+          {
+            expr: "happy",
+            speaker: "RIKO",
+            text: "Nah, distrik kita menggunakan struktur ALGORITMA SEKUENSIAL. Artinya, setiap instruksi dijalankan satu per satu secara berurutan dari baris pertama hingga baris terakhir tanpa lompatan!",
+            visual: {
+              slideNum: "SLIDE 3 • STRUKTUR DASAR",
+              title: "ALGORITMA SEKUENSIAL (BERURUTAN)",
+              badge: "STEP-BY-STEP",
+              points: [
+                { icon: "1️⃣", head: "Satu per Satu", desc: "Komputer mengeksekusi perintah baris demi baris dari atas ke bawah." },
+                { icon: "🚫", head: "Tanpa Melompat", desc: "Langkah ke-2 baru dikerjakan setelah langkah ke-1 selesai." },
+                { icon: "☕", head: "Analogi Membuat Teh", desc: "Siapkan gelas ➔ Masukkan teh & gula ➔ Tuang air panas ➔ Aduk." }
+              ],
+              example: "Alur: [Mulai] ➔ [Instruksi 1] ➔ [Instruksi 2] ➔ [Instruksi 3] ➔ [Selesai]",
+              takeaway: "Dalam sekuensial, posisi baris menentukan hasil akhir program."
+            }
+          },
+          {
+            expr: "normal",
+            speaker: "RIKO",
+            text: "Contoh dalam kehidupan sehari-hari: saat kamu mengirim file tugas lewat email. Kamu harus melampirkan file dulu BARU menekan tombol Kirim. Jika dibalik, tugasmu tidak akan terkirim!",
+            checkpoint: {
+              question: "Cek Pemahaman RIKO: Mengapa urutan langkah dalam algoritma sekuensial tidak boleh ditukar sembarangan?",
+              options: [
+                "Karena komputer hanya bisa membaca maksimal 3 baris perintah",
+                "Karena setiap langkah bergantung pada hasil langkah sebelumnya agar tujuan tercapai",
+                "Karena instruksi yang ditukar akan membuat layar monitor mati"
+              ],
+              correct: 1,
+              feedback: "Tepat sekali! Dalam struktur sekuensial, output langkah sebelumnya menjadi syarat agar langkah berikutnya berhasil."
+            }
+          },
+          {
+            expr: "happy",
+            speaker: "RIKO",
+            text: "Analisis yang cerdas! Sekarang bantu aku menyusun kembali 5 perintah kalibrasi Generator Utama Logic City agar urutannya kembali benar!"
+          }
+        ],
+        mission: {
+          title: "Misi RIKO: Kalibrasi Generator Sequence District",
+          instruction: "Susun 5 langkah instruksi di bawah ini dari urutan #1 (paling awal) hingga #5 (paling akhir) menggunakan tombol panah ▲ ▼!",
+          correctOrder: [
+            "Nyalakan panel kontrol utama generator",
+            "Periksa indikator tekanan energi inti",
+            "Buka katup aliran plasma menuju turbin",
+            "Aktifkan putaran turbin utama",
+            "Kirim laporan status 'ENERGI STABIL' ke pusat kota"
+          ]
+        },
+        quiz: [
+          {
+            bloom: "C1",
+            q: "Dalam ilmu Informatika, istilah 'algoritma' merupakan fondasi utama sebelum seseorang menulis kode program. Manakah pengertian algoritma yang paling tepat?",
+            opts: [
+              "Perangkat keras komputer yang berfungsi menyimpan seluruh data dan file secara permanen",
+              "Urutan langkah-langkah logis, terstruktur, dan sistematis untuk menyelesaikan suatu masalah",
+              "Bahasa pemrograman khusus yang hanya digunakan untuk membuat desain grafis dan animasi",
+              "Jaringan internet berkecepatan tinggi yang menghubungkan komputer antar gedung"
+            ],
+            ans: 1,
+            exp: "Algoritma adalah rangkaian langkah logis, terstruktur, dan berurutan untuk memecahkan suatu permasalahan."
+          },
+          {
+            bloom: "C1",
+            q: "Sebuah algoritma yang baik wajib memenuhi beberapa karakteristik dasar. Karakteristik yang mengharuskan algoritma berhenti setelah menjalankan sejumlah langkah terbatas disebut...",
+            opts: [
+              "Finiteness (Keterbatasan)",
+              "Randomness (Keacakan)",
+              "Infinite (Tak Terbatas)",
+              "Ambiguity (Bermakna Ganda)"
+            ],
+            ans: 0,
+            exp: "Finiteness (keterbatasan) berarti algoritma wajib berakhir setelah mengeksekusi sejumlah langkah yang terbatas."
+          },
+          {
+            bloom: "C2",
+            q: "Struktur algoritma sekuensial adalah struktur paling dasar dalam pemrograman prosedural. Bagaimanakah cara kerja eksekusi instruksi pada struktur sekuensial?",
+            opts: [
+              "Mengerjakan instruksi secara acak menyesuaikan kapasitas memori komputer yang tersisa",
+              "Mengulang satu baris instruksi yang sama terus-menerus tanpa pernah berhenti",
+              "Mengeksekusi setiap instruksi satu per satu secara berurutan dari baris awal hingga baris akhir",
+              "Memilih dan menjalankan hanya satu instruksi yang memiliki tulisan paling pendek"
+            ],
+            ans: 2,
+            exp: "Struktur sekuensial mengeksekusi setiap perintah satu per satu secara berurutan baris demi baris dari atas ke bawah."
+          },
+          {
+            bloom: "C2",
+            q: "Setiap algoritma memproses data untuk menghasilkan solusi. Manakah penjelasan yang paling tepat mengenai perbedaan antara 'Input' dan 'Output' dalam sebuah algoritma?",
+            opts: [
+              "Input adalah hasil akhir solusi yang dicetak, sedangkan Output adalah masalah awal",
+              "Input adalah data masukan yang diberikan untuk diproses, sedangkan Output adalah hasil keluaran solusinya",
+              "Input adalah layar monitor komputer, sedangkan Output adalah tombol keyboard",
+              "Input dan Output merupakan komponen tambahan yang boleh dihilangkan dari algoritma"
+            ],
+            ans: 1,
+            exp: "Algoritma menerima masukan (Input), memprosesnya melalui langkah-langkah logis, dan menghasilkan keluaran (Output)."
+          },
+          {
+            bloom: "C2",
+            q: "Mengapa peserta didik SMA Fase E perlu merancang algoritma terlebih dahulu sebelum langsung menuliskan kode dalam bahasa pemrograman?",
+            opts: [
+              "Agar terbiasa menyusun alur pemecahan masalah secara terstruktur sehingga meminimalkan kesalahan logika",
+              "Karena bahasa pemrograman modern tidak memiliki aturan penulisan sintaks sama sekali",
+              "Agar komputer dapat menyala dan bekerja tanpa memerlukan aliran listrik",
+              "Karena algoritma hanya dapat digunakan untuk menyelesaikan soal pelajaran matematika"
+            ],
+            ans: 0,
+            exp: "Merancang algoritma melatih berpikir komputasional sehingga alur solusi matang sebelum ditulis menjadi kode program."
+          },
+          {
+            bloom: "C3",
+            q: "Perhatikan langkah-langkah membuat segelas teh manis berikut: (1) Tuangkan air panas ke dalam gelas, (2) Masukkan kantong teh dan gula, (3) Siapkan gelas bersih di meja, (4) Aduk hingga gula larut. Urutan sekuensial yang paling tepat adalah...",
+            opts: [
+              "3 - 2 - 1 - 4",
+              "1 - 2 - 3 - 4",
+              "3 - 1 - 4 - 2",
+              "2 - 3 - 4 - 1"
+            ],
+            ans: 0,
+            exp: "Urutan logisnya: Siapkan gelas (3), masukkan teh & gula (2), tuang air panas (1), lalu aduk hingga larut (4)."
+          },
+          {
+            bloom: "C3",
+            q: "Saat melakukan transaksi tarik tunai di mesin ATM, nasabah harus mengikuti alur sekuensial yang benar. Langkah manakah yang wajib dilakukan SEBELUM nasabah memilih nominal uang yang akan ditarik?",
+            opts: [
+              "Mengambil lembaran uang tunai dari lubang keluar mesin ATM",
+              "Mencetak dan mengambil struk bukti transaksi selesai",
+              "Memasukkan kartu ATM dan memasukkan kode PIN yang benar untuk verifikasi",
+              "Menekan tombol keluar agar kartu ATM kembali keluar dari mesin"
+            ],
+            ans: 2,
+            exp: "Memasukkan kartu dan verifikasi PIN adalah syarat Input awal sebelum transaksi penarikan uang dapat diproses."
+          },
+          {
+            bloom: "C3",
+            q: "Perhatikan potongan pseudocode sekuensial berikut: Baris 1: a = 5; Baris 2: b = 3; Baris 3: a = a + b; Baris 4: b = a - b; Baris 5: Cetak(a, b). Jika dijalankan berurutan dari atas ke bawah, nilai yang tercetak di layar adalah...",
+            opts: [
+              "5 dan 3",
+              "8 dan 5",
+              "8 dan 3",
+              "3 dan 5"
+            ],
+            ans: 1,
+            exp: "Baris 3 mengubah a menjadi 5 + 3 = 8. Baris 4 mengubah b menjadi 8 - 3 = 5. Jadi output yang tercetak adalah 8 dan 5."
+          },
+          {
+            bloom: "C4",
+            q: "Seorang siswa menulis algoritma menghitung luas persegi dengan urutan: (1) Input nilai sisi, (2) Tampilkan nilai Luas, (3) Hitung Luas = sisi × sisi. Setelah dijalankan, program gagal menampilkan hasil yang benar. Analisislah kesalahan pada urutan tersebut!",
+            opts: [
+              "Tidak ada kesalahan urutan karena komputer akan menghitungnya secara otomatis dari bawah",
+              "Langkah (2) dan (3) tertukar: nilai Luas ditampilkan sebelum dihitung rumusnya sehingga nilainya belum ada",
+              "Rumus luas persegi pada langkah (3) seharusnya adalah sisi dikalikan dengan angka 4",
+              "Langkah Input nilai sisi seharusnya diletakkan di baris paling akhir setelah Selesai"
+            ],
+            ans: 1,
+            exp: "Dalam struktur sekuensial, nilai Luas wajib dihitung terlebih dahulu pada langkah (3) sebelum dapat ditampilkan pada langkah (2)."
+          },
+          {
+            bloom: "C4",
+            q: "Karakteristik 'Definiteness' menuntut setiap instruksi dalam algoritma bersifat jelas dan tidak ambigu bagi komputer. Analisislah keempat instruksi di bawah ini—manakah yang MELANGGAR syarat Definiteness?",
+            opts: [
+              "Tambahkan nilai variabel skor dengan angka 10",
+              "Masukkan garam secukupnya sesuai selera masing-masing",
+              "Bagi total nilai seluruh siswa dengan jumlah siswa di kelas",
+              "Cetak tulisan 'Selamat Datang di Logic City' pada layar"
+            ],
+            ans: 1,
+            exp: "Frasa 'secukupnya sesuai selera' bersifat relatif dan tidak memiliki takaran angka pasti sehingga membingungkan komputer."
+          }
+        ]      },
+      {
+        id: 2,
+        name: "Decision District",
+        subtitle: "Logika Percabangan (IF & ELSE)",
+        characterId: "veya",
+        characterName: "VEYA",
+        characterRole: "Komandan Gerbang Keamanan Kota",
+        badgeId: "dec_maker",
+        badgeName: "Decision Maker",
+        badgeIcon: "🛡️",
+        themeColor: "violet",
+        summary: "Menguasai pengambilan keputusan berbasis kondisi dengan struktur IF, IF-ELSE, dan operator perbandingan.",
+        story: [
+          {
+            expr: "alert",
+            speaker: "VEYA",
+            text: "Berhenti sejenak, Penjelajah! Aku VEYA, penjaga gerbang Decision District. Sistem sensor gerbang kota sedang kacau—drone tanpa izin bisa masuk, sementara warga resmi malah tertahan!",
+            visual: {
+              slideNum: "SLIDE 1 • MASALAH GERBANG",
+              title: "GERBANG KEAMANAN LOGIC CITY",
+              badge: "ALERTA KONDISI",
+              points: [
+                { icon: "🚨", head: "Kondisi Kacau", desc: "Sensor tidak bisa membedakan warga resmi dan penyusup." },
+                { icon: "🛡️", head: "Solusi Dibutuhkan", desc: "Sistem harus bisa MEMILIH: Buka pintu jika punya izin, tolak jika tidak." }
+              ],
+              example: "Aturan Gerbang: Punya Izin Resmi? ➔ YA: Buka Pintu | TIDAK: Tolak Masuk",
+              takeaway: "Komputer butuh struktur pengambilan keputusan agar tidak memperlakukan semua kondisi sama."
+            }
+          },
+          {
+            expr: "normal",
+            speaker: "VEYA",
+            text: "Inilah peran ALGORITMA PERCABANGAN (Conditional). Percabangan memungkinkan sistem memilih salah satu jalur tindakan berdasarkan terpenuhi atau tidaknya suatu SYARAT (bernilai BENAR/True atau SALAH/False).",
+            visual: {
+              slideNum: "SLIDE 2 • KONSEP IF - ELSE",
+              title: "STRUKTUR PERCABANGAN (IF - ELSE)",
+              badge: "PENGAMBIL KEPUTUSAN",
+              points: [
+                { icon: "✅", head: "Blok IF (True)", desc: "Dijalankan HANYA jika syarat kondisi bernilai BENAR (True)." },
+                { icon: "❌", head: "Blok ELSE (False)", desc: "Jalur cadangan yang dijalankan jika syarat IF bernilai SALAH (False)." },
+                { icon: "🔀", head: "Hanya Satu Jalur", desc: "Program hanya mengeksekusi salah satu jalur, tidak keduanya sekaligus." }
+              ],
+              example: "IF (syarat terpenuhi) ➔ Aksi A   |   ELSE ➔ Aksi B",
+              takeaway: "IF = Jalur jika syarat terpenuhi; ELSE = Jalur alternatif jika syarat gagal."
+            }
+          },
+          {
+            expr: "normal",
+            speaker: "VEYA",
+            text: "Untuk menyusun syarat, kita memakai OPERATOR PERBANDINGAN: sama dengan (==), tidak sama dengan (!=), lebih besar (>), lebih kecil (<), lebih besar atau sama dengan (>=), dan lebih kecil atau sama dengan (<=).",
+            visual: {
+              slideNum: "SLIDE 3 • OPERATOR PERBANDINGAN",
+              title: "SIMBOL SYARAT & CONTOH KASUS",
+              badge: "NILAI >= 75",
+              points: [
+                { icon: "⚖️", head: "== dan !=", desc: "'==' mengecek kesamaan nilai; '!=' mengecek ketidaksamaan nilai." },
+                { icon: "📏", head: "> vs >= dan < vs <=", desc: "'>' harus lebih besar; '>=' mencakup angka batas. '<' lebih kecil; '<=' mencakup batas." },
+                { icon: "🔗", head: "Logika AND / OR", desc: "AND mewajibkan SEMUA syarat benar; OR cukup SALAH SATU syarat benar." },
+                { icon: "🎓", head: "Contoh Nilai KKM", desc: "IF (nilai >= 75) ➔ 'LULUS' ELSE 'REMEDIAL'. Nilai 75 = LULUS!" }
+              ],
+              example: "Cek Batas: 75 > 75 (False ❌)  vs  75 >= 75 (True ✅)  |  IF (nilai >= 90) ... ELSE IF (nilai >= 75) ... ELSE ...",
+              takeaway: "Pilih operator perbandingan yang tepat agar nilai batas tidak salah diklasifikasikan!"
+            }
+          },
+          {
+            expr: "happy",
+            speaker: "VEYA",
+            text: "Perhatikan bedanya tanda '>' dan '>='. Jika syaratnya 'suhu <= 37', maka suhu tepat 37 derajat masih dianggap aman (True)!",
+            checkpoint: {
+              question: "Uji Ketelitian VEYA: Gerbang hanya terbuka jika level_akses >= 3. Jika sebuah robot memiliki level_akses = 3, apa yang terjadi?",
+              options: [
+                "Gerbang tetap terkunci karena 3 tidak lebih besar dari 3",
+                "Gerbang terbuka karena operator >= mencakup nilai yang sama dengan 3",
+                "Sistem mengalami error"
+              ],
+              correct: 1,
+              feedback: "Tepat! Operator '>=' berarti lebih besar ATAU sama dengan, sehingga nilai 3 memenuhi syarat."
+            }
+          },
+          {
+            expr: "happy",
+            speaker: "VEYA",
+            text: "Bagus! Sekarang bantu aku mengkalibrasi 3 aturan gerbang keamanan Decision District!"
+          }
+        ],
+        mission: {
+          title: "Misi VEYA: Kalibrasi Sensor Gerbang Decision District",
+          instruction: "Tentukan output yang tepat untuk setiap skenario berdasarkan aturan IF-ELSE gerbang keamanan!",
+          scenarios: [
+            {
+              rule: "IF (energi_baterai >= 20) THEN 'IZINKAN TERBANG' ELSE 'ISI DAYA'",
+              input: "Drone A memiliki energi_baterai = 20%",
+              options: ["IZINKAN TERBANG", "ISI DAYA"],
+              correct: "IZINKAN TERBANG"
+            },
+            {
+              rule: "IF (suhu_mesin > 80) THEN 'AKTIFKAN PENDINGIN' ELSE 'NORMAL'",
+              input: "Turbin B bersuhu 80°C",
+              options: ["AKTIFKAN PENDINGIN", "NORMAL"],
+              correct: "NORMAL"
+            },
+            {
+              rule: "IF (kode_akses == 'LC-99' AND status != 'BLOKIR') THEN 'BUKA PINTU' ELSE 'TOLAK'",
+              input: "Kurir C membawa kode_akses = 'LC-99' dengan status = 'AKTIF'",
+              options: ["BUKA PINTU", "TOLAK"],
+              correct: "BUKA PINTU"
+            }
+          ]
+        },
+        quiz: [
+          {
+            bloom: "C1",
+            q: "Dalam penyusunan syarat kondisi pada struktur percabangan (IF-ELSE), kita menggunakan operator perbandingan. Simbol operator manakah yang bermakna 'tidak sama dengan'?",
+            opts: [
+              "==",
+              "<=",
+              "!=",
+              ">="
+            ],
+            ans: 2,
+            exp: "Operator '!=' digunakan untuk memeriksa apakah dua buah nilai tidak sama satu dengan lainnya."
+          },
+          {
+            bloom: "C1",
+            q: "Struktur percabangan (Conditional) sangat sering dipakai dalam pembuatan aplikasi cerdas. Apakah fungsi utama dari struktur percabangan IF-ELSE dalam sebuah algoritma?",
+            opts: [
+              "Mengulang satu baris instruksi yang sama sebanyak seratus kali berturut-turut",
+              "Memilih salah satu jalur tindakan berdasarkan evaluasi apakah suatu kondisi bernilai Benar (True) atau Salah (False)",
+              "Menghapus seluruh variabel yang sudah tersimpan di dalam memori komputer",
+              "Mengurutkan daftar nama siswa secara alfabetis dari huruf A sampai Z"
+            ],
+            ans: 1,
+            exp: "Percabangan memungkinkan komputer mengambil keputusan berbeda tergantung hasil evaluasi syarat kondisi (True atau False)."
+          },
+          {
+            bloom: "C2",
+            q: "Pada struktur percabangan IF-ELSE, terdapat dua blok perintah yaitu blok IF dan blok ELSE. Kapankah blok perintah di dalam 'ELSE' akan dijalankan oleh komputer?",
+            opts: [
+              "Selalu dijalankan secara bersamaan dengan blok IF setiap kali program dimulai",
+              "Hanya ketika syarat kondisi pada pernyataan IF bernilai SALAH (False)",
+              "Hanya ketika tombol daya komputer dimatikan oleh pengguna",
+              "Sebelum kondisi pada pernyataan IF diperiksa kebenarannya"
+            ],
+            ans: 1,
+            exp: "Blok ELSE adalah jalur alternatif yang dieksekusi hanya apabila kondisi pada pernyataan IF tidak terpenuhi (False)."
+          },
+          {
+            bloom: "C2",
+            q: "Sebuah sistem pendaftaran SIM memeriksa syarat: IF (usia >= 17 AND punya_ktp == 'YA') THEN 'Boleh Daftar'. Agar kondisi gabungan ini bernilai BENAR (True), maka syarat yang harus dipenuhi adalah...",
+            opts: [
+              "Cukup salah satu syarat saja yang terpenuhi, misalnya usia 17 tahun tanpa KTP",
+              "Kedua syarat yaitu usia minimal 17 tahun DAN sudah memiliki KTP wajib terpenuhi bersamaan",
+              "Usia pendaftar harus berada di bawah 17 tahun",
+              "Pendaftar tidak perlu memiliki KTP sama sekali"
+            ],
+            ans: 1,
+            exp: "Operator logika AND menghasilkan nilai True hanya jika seluruh syarat di sebelah kiri dan kanan bernilai True."
+          },
+          {
+            bloom: "C2",
+            q: "Sebuah lampu taman otomatis dirancang agar menyala saat malam hari dan padam saat siang hari dengan aturan: jika sensor cahaya mendeteksi kondisi 'GELAP', lampu menyala; jika tidak, lampu padam. Struktur kontrol apakah yang paling tepat digunakan?",
+            opts: [
+              "Algoritma sekuensial murni tanpa pengecekan kondisi",
+              "Algoritma percabangan (IF-ELSE) berbasis kondisi sensor cahaya",
+              "Algoritma pengurutan data (Sorting)",
+              "Algoritma pencarian biner (Binary Search)"
+            ],
+            ans: 1,
+            exp: "Sistem harus memilih satu dari dua tindakan (nyala atau padam) berdasarkan kondisi sensor cahaya, sehingga memakai IF-ELSE."
+          },
+          {
+            bloom: "C3",
+            q: "Diketahui aturan kelulusan mata pelajaran Informatika: IF (nilai >= 75) THEN Status = 'Tuntas' ELSE Status = 'Remedial'. Jika Andi memperoleh nilai tepat 75, apakah status kelulusan yang akan tampil?",
+            opts: [
+              "Remedial, karena nilai 75 tidak lebih besar dari angka 75",
+              "Tuntas, karena operator '>=' berarti lebih besar atau sama dengan sehingga 75 memenuhi syarat",
+              "Error, karena komputer tidak bisa membandingkan dua angka yang sama",
+              "Kosong, tidak ada status yang ditampilkan di layar"
+            ],
+            ans: 1,
+            exp: "Operator '>=' (lebih besar atau sama dengan) bernilai True saat nilai = 75, sehingga status Andi adalah 'Tuntas'."
+          },
+          {
+            bloom: "C3",
+            q: "Diketahui dua variabel bernilai x = 12 dan y = 20. Jika komputer mengevaluasi keempat ekspresi perbandingan di bawah ini, manakah ekspresi yang menghasilkan nilai SALAH (False)?",
+            opts: [
+              "x < y",
+              "y >= 20",
+              "x == y",
+              "x != y"
+            ],
+            ans: 2,
+            exp: "12 == 20 bernilai False karena 12 tidak sama dengan 20, sedangkan ketiga ekspresi lainnya bernilai True."
+          },
+          {
+            bloom: "C3",
+            q: "Perhatikan potongan pseudocode berikut: IF (angka % 2 == 0) THEN Cetak 'Genap' ELSE Cetak 'Ganjil' (tanda % adalah sisa bagi). Jika variabel angka diisi nilai 9, apakah output yang dicetak komputer?",
+            opts: [
+              "Genap",
+              "Ganjil",
+              "0",
+              "9"
+            ],
+            ans: 1,
+            exp: "9 dibagi 2 menyisakan 1 (1 == 0 bernilai False), sehingga eksekusi masuk ke blok ELSE dan mencetak 'Ganjil'."
+          },
+          {
+            bloom: "C4",
+            q: "Sebuah toko online membuat aturan gratis ongkir: IF (total_belanja > 100000) THEN 'Gratis Ongkir' ELSE 'Bayar Ongkir'. Sinta berbelanja tepat Rp 100.000, namun sistem tetap menagih ongkos kirim. Analisislah penyebabnya!",
+            opts: [
+              "Karena sistem toko online sedang mengalami gangguan jaringan",
+              "Karena operator '>' mengharuskan nilai lebih besar dari 100.000 (100000 > 100000 bernilai False)",
+              "Karena variabel total_belanja seharusnya menggunakan operator '!='",
+              "Karena transaksi di atas Rp 50.000 otomatis dibatalkan oleh sistem"
+            ],
+            ans: 1,
+            exp: "100000 > 100000 bernilai False; agar belanja tepat Rp 100.000 mendapat gratis ongkir, operator harus diubah menjadi '>='."
+          },
+          {
+            bloom: "C4",
+            q: "Dalam membuat sistem konversi nilai angka menjadi 4 kategori huruf mutu (A, B, C, dan D), mengapa seorang programmer wajib menggunakan percabangan bertingkat (IF - ELSE IF - ELSE) daripada IF-ELSE tunggal?",
+            opts: [
+              "Karena terdapat lebih dari dua pilihan kategori rentang nilai yang harus diperiksa secara berurutan",
+              "Karena komputer tidak mampu membaca angka puluhan pada IF-ELSE tunggal",
+              "Agar waktu eksekusi program menjadi lebih lambat dan mudah dilihat",
+              "Karena pernyataan IF tunggal hanya boleh ditulis satu kali dalam satu program"
+            ],
+            ans: 0,
+            exp: "IF-ELSE tunggal hanya menyediakan 2 cabang keputusan, sedangkan konversi huruf A/B/C/D membutuhkan pengecekan 4 rentang kondisi."
+          }
+        ]      },
+      {
+        id: 3,
+        name: "Loop District",
+        subtitle: "Algoritma Perulangan (FOR & WHILE)",
+        characterId: "kiro",
+        characterName: "KIRO",
+        characterRole: "Kepala Mekanik Robot Otomatis",
+        badgeId: "loop_explorer",
+        badgeName: "Loop Explorer",
+        badgeIcon: "🔄",
+        themeColor: "cyber",
+        summary: "Memahami efisiensi perulangan FOR dan WHILE, perbedaan keduanya, serta pencegahan infinite loop.",
+        story: [
+          {
+            expr: "alert",
+            speaker: "KIRO",
+            text: "Hei, sini cepat! Aku KIRO, kepala mekanik Loop District. Robot perakit di pabrik ini ada yang berhenti terlalu cepat, dan ada juga yang berputar terus tanpa henti (Infinite Loop)!",
+            visual: {
+              slideNum: "SLIDE 1 • EFISIENSI KODE",
+              title: "MENGAPA BUTUH PERULANGAN (LOOP)?",
+              badge: "OTOMASI CERDAS",
+              points: [
+                { icon: "😫", head: "Tanpa Loop", desc: "Menulis perintah yang sama 1.000 kali secara manual sangat melelahkan." },
+                { icon: "⚡", head: "Dengan Loop", desc: "Cukup tulis 3 baris instruksi, komputer mengulanginya otomatis!" }
+              ],
+              example: "Cetak 'Halo' 100x ➔ FOR i = 1 sampai 100: Cetak 'Halo'",
+              takeaway: "Looping menghemat baris kode dan mencegah kesalahan penulisan berulang."
+            }
+          },
+          {
+            expr: "normal",
+            speaker: "KIRO",
+            text: "PERULANGAN (Looping) adalah struktur algoritma yang menjalankan blok instruksi secara berulang selama syarat tertentu terpenuhi. Ada dua jenis utama: FOR dan WHILE.",
+            visual: {
+              slideNum: "SLIDE 2 • FOR VS WHILE",
+              title: "DUA JENIS PERULANGAN UTAMA",
+              badge: "KONSEP KUNCI",
+              points: [
+                { icon: "🔢", head: "FOR (Counted Loop)", desc: "Dipakai saat jumlah pengulangan SUDAH PASTI sejak awal (misalnya mencetak angka 1 sampai 10)." },
+                { icon: "🔄", head: "WHILE (Conditional Loop)", desc: "Dipakai saat jumlah pengulangan BELUM PASTI dan bergantung pada kondisi tertentu." },
+                { icon: "🛡️", head: "Syarat Berhenti", desc: "Baik FOR maupun WHILE wajib memiliki kondisi berhenti agar program tidak macet." }
+              ],
+              example: "FOR i = 1 sampai 30: Absen(i)  |  WHILE (pin_salah): MintaInputPIN()",
+              takeaway: "Jumlah pasti = pakai FOR. Bergantung kondisi dinamis = pakai WHILE."
+            }
+          },
+          {
+            expr: "normal",
+            speaker: "KIRO",
+            text: "Ingat 3 komponen wajib perulangan: (1) Nilai Awal, (2) Kondisi Perulangan, dan (3) Perubahan Nilai menuju KONDISI BERHENTI. Jika lupa mengubah nilai penghitung, terjadilah Infinite Loop!",
+            visual: {
+              slideNum: "SLIDE 3 • ANATOMI & INFINITE LOOP",
+              title: "3 KOMPONEN WAJIB PERULANGAN",
+              badge: "CEGAH INFINITE LOOP",
+              points: [
+                { icon: "1️⃣", head: "Nilai Awal", desc: "Menentukan titik mulai penghitung (contoh: liter = 0)." },
+                { icon: "2️⃣", head: "Kondisi Berhenti", desc: "Syarat agar loop tetap jalan (contoh: WHILE liter < 5)." },
+                { icon: "3️⃣", head: "Perubahan Nilai", desc: "Mengubah penghitung tiap putaran (liter = liter + 1) agar loop bisa berhenti!" }
+              ],
+              example: "liter = 0 ➔ WHILE (liter < 5): isi 1 liter; liter = liter + 1 (Berhenti saat liter = 5)",
+              takeaway: "Lupa mengubah nilai penghitung = Infinite Loop (program macet berputar selamanya)!"
+            }
+          },
+          {
+            expr: "happy",
+            speaker: "KIRO",
+            text: "Coba uji analisismu sebelum kita menyetel ulang robot pabrik!",
+            checkpoint: {
+              question: "Kuis Cepat KIRO: Manakah kasus yang PALING TEPAT menggunakan perulangan WHILE dibanding FOR?",
+              options: [
+                "Mencetak nama 12 bulan dalam satu tahun",
+                "Meminta pengguna memasukkan PIN ATM berulang kali sampai PIN yang dimasukkan benar",
+                "Menghitung jumlah nilai dari 5 tugas sekolah"
+              ],
+              correct: 1,
+              feedback: "Sempurna! Kita tidak tahu berapa kali pengguna akan salah mengetik PIN, jadi WHILE adalah pilihan terbaik."
+            }
+          },
+          {
+            expr: "happy",
+            speaker: "KIRO",
+            text: "Mantap! Sekarang bantu aku mengatur parameter perulangan untuk 3 lini robot di Loop District!"
+          }
+        ],
+        mission: {
+          title: "Misi KIRO: Konfigurasi Robot Otomatis Loop District",
+          instruction: "Pilih parameter perulangan yang tepat agar robot bekerja efisien dan berhenti pada waktu yang benar!",
+          tasks: [
+            {
+              label: "Robot Pengemas: Harus mengepak tepat 6 kotak (hitungan i dimulai dari 1, bertambah 1 tiap putaran). Kondisi perulangan yang benar adalah...",
+              options: ["WHILE (i <= 6)", "WHILE (i < 6)", "WHILE (i >= 6)"],
+              correct: "WHILE (i <= 6)"
+            },
+            {
+              label: "Robot Pengisi Baterai: Daya awal 20%, tiap siklus bertambah 20%, harus berhenti saat mencapai 100%. Berapa kali putaran terjadi?",
+              options: ["3 kali putaran", "4 kali putaran", "5 kali putaran"],
+              correct: "4 kali putaran"
+            },
+            {
+              label: "Mencegah Infinite Loop: Pada loop 'hitung = 1; WHILE (hitung <= 5)', instruksi apa yang WAJIB ada di dalam loop?",
+              options: ["hitung = hitung + 1", "hitung = 1", "Cetak hitung tanpa mengubah nilainya"],
+              correct: "hitung = hitung + 1"
+            }
+          ]
+        },
+        quiz: [
+          {
+            bloom: "C1",
+            q: "Setiap perulangan yang baik harus memiliki 'kondisi berhenti' (termination condition). Apakah yang dimaksud dengan kondisi berhenti pada sebuah perulangan?",
+            opts: [
+              "Saat tombol power komputer ditekan paksa oleh pengguna",
+              "Keadaan ketika syarat perulangan bernilai False sehingga eksekusi program keluar dari loop",
+              "Baris perintah pertama sebelum perulangan dimulai",
+              "Pesan error yang muncul ketika program gagal dijalankan"
+            ],
+            ans: 1,
+            exp: "Kondisi berhenti adalah saat syarat loop bernilai False, memastikan algoritma memenuhi sifat Finiteness (berhenti setelah langkah terbatas)."
+          },
+          {
+            bloom: "C1",
+            q: "Dalam pemrograman, terdapat istilah khusus untuk kesalahan ketika blok perulangan terus berjalan selamanya tanpa pernah berhenti. Disebut apakah kondisi tersebut?",
+            opts: [
+              "Sequence Loop",
+              "Infinite Loop",
+              "Conditional Break",
+              "Flowchart Error"
+            ],
+            ans: 1,
+            exp: "Infinite Loop terjadi apabila syarat perulangan selalu bernilai True sehingga loop berputar tanpa akhir."
+          },
+          {
+            bloom: "C2",
+            q: "Mengapa struktur perulangan (looping) sangat penting digunakan dalam penulisan algoritma dibandingkan menulis perintah berulang secara manual?",
+            opts: [
+              "Untuk membuat baris kode program menjadi jauh lebih panjang dan terlihat rumit",
+              "Untuk menjalankan instruksi berulang secara efisien dan ringkas tanpa menulis kode yang sama berkali-kali",
+              "Untuk menghilangkan kebutuhan akan syarat atau kondisi berhenti dalam program",
+              "Untuk mengubah seluruh struktur perulangan menjadi struktur percabangan"
+            ],
+            ans: 1,
+            exp: "Perulangan menghemat penulisan kode dan mengurangi risiko kesalahan saat mengeksekusi tugas yang berulang."
+          },
+          {
+            bloom: "C2",
+            q: "Manakah pernyataan yang paling tepat menjelaskan perbedaan konsep antara perulangan FOR dan perulangan WHILE?",
+            opts: [
+              "FOR hanya bisa menghitung angka maju, sedangkan WHILE tidak bisa menghitung angka sama sekali",
+              "FOR cocok digunakan saat jumlah pengulangan sudah diketahui pasti, sedangkan WHILE cocok untuk pengulangan berbasis syarat dinamis",
+              "WHILE tidak membutuhkan kondisi logika sama sekali di dalam strukturnya",
+              "Keduanya tidak dapat digunakan bersamaan dalam bahasa pemrograman modern"
+            ],
+            ans: 1,
+            exp: "FOR (counted loop) untuk jumlah iterasi yang sudah terukur pasti, sedangkan WHILE (conditional loop) untuk iterasi berbasis syarat dinamis."
+          },
+          {
+            bloom: "C2",
+            q: "Sebuah permainan tebak angka meminta pemain menebak angka rahasia berulang kali hingga tebakannya benar (jumlah percobaan tiap pemain bisa berbeda). Jenis perulangan apakah yang paling sesuai?",
+            opts: [
+              "Perulangan WHILE selama tebakan belum sama dengan angka rahasia",
+              "Struktur Sekuensial murni tanpa perulangan",
+              "Perulangan FOR yang dibatasi tepat 2 kali saja",
+              "Tidak dapat dibuatkan algoritmanya sama sekali"
+            ],
+            ans: 0,
+            exp: "Karena jumlah percobaan tebakan pemain belum pasti, perulangan WHILE dengan syarat selama belum benar adalah pilihan terbaik."
+          },
+          {
+            bloom: "C3",
+            q: "Perhatikan pseudocode berikut: hitung = 1; WHILE (hitung <= 4) { Cetak 'Halo'; hitung = hitung + 1; }. Jika kode ini dijalankan, berapa kalikah kata 'Halo' tercetak di layar?",
+            opts: [
+              "3 kali",
+              "4 kali",
+              "5 kali",
+              "Tak terbatas (Infinite Loop)"
+            ],
+            ans: 1,
+            exp: "Loop berjalan saat hitung bernilai 1, 2, 3, dan 4 (total 4 kali). Saat hitung menjadi 5, syarat (5 <= 4) False sehingga berhenti."
+          },
+          {
+            bloom: "C3",
+            q: "Perhatikan perulangan hitung mundur berikut: x = 5; WHILE (x > 0) { Cetak x; x = x - 1; }. Angka berapakah yang PALING TERAKHIR dicetak oleh komputer sebelum loop berhenti?",
+            opts: [
+              "5",
+              "1",
+              "0",
+              "-1"
+            ],
+            ans: 1,
+            exp: "Saat x = 1, syarat 1 > 0 bernilai True sehingga mencetak 1. Lalu x menjadi 0, syarat 0 > 0 False, dan loop berhenti."
+          },
+          {
+            bloom: "C3",
+            q: "Perhatikan perulangan penjumlahan berikut: total = 0; FOR i = 1 sampai 3 { total = total + i }. Setelah seluruh perulangan selesai dijalankan, berapakah nilai akhir variabel 'total'?",
+            opts: [
+              "3",
+              "5",
+              "6",
+              "9"
+            ],
+            ans: 2,
+            exp: "Iterasi i=1: total=0+1=1; i=2: total=1+2=3; i=3: total=3+3=6. Jadi nilai akhir total adalah 6."
+          },
+          {
+            bloom: "C4",
+            q: "Seorang siswa menulis kode: i = 1; WHILE (i <= 5) { Cetak i; }. Ketika dijalankan, program macet dan terus mencetak angka 1 tanpa berhenti. Analisislah penyebab kesalahan pada kode tersebut!",
+            opts: [
+              "Karena komputer memproses perintah Cetak terlalu cepat",
+              "Karena tidak ada instruksi perubahan nilai variabel i (seperti i = i + 1) sehingga syarat (1 <= 5) selalu bernilai True",
+              "Karena variabel i seharusnya diberi nilai awal 100 agar langsung berhenti",
+              "Karena perintah Cetak tidak boleh diletakkan di dalam blok WHILE"
+            ],
+            ans: 1,
+            exp: "Karena nilai i tidak pernah bertambah, i selalu bernilai 1 sehingga syarat (i <= 5) tidak pernah menjadi False (Infinite Loop)."
+          },
+          {
+            bloom: "C4",
+            q: "Budi menabung Rp 10.000 setiap minggu mulai dari saldo awal Rp 0. Algoritmanya menggunakan loop WHILE (saldo < 50000) { saldo = saldo + 10000; }. Analisislah pada minggu ke berapa perulangan tersebut berhenti!",
+            opts: [
+              "Berhenti setelah minggu ke-4 (saldo Rp 40.000)",
+              "Berhenti setelah minggu ke-5 (saat saldo mencapai Rp 50.000)",
+              "Berhenti setelah minggu ke-6 (saldo Rp 60.000)",
+              "Berhenti setelah minggu ke-10 (saldo Rp 100.000)"
+            ],
+            ans: 1,
+            exp: "Minggu 1: 10rb, 2: 20rb, 3: 30rb, 4: 40rb, 5: 50rb. Saat saldo = 50.000, syarat (50000 < 50000) bernilai False sehingga loop berhenti."
+          }
+        ]      },
+      {
+        id: 4,
+        name: "Flowchart District",
+        subtitle: "Diagram Alir & Simbol Standar",
+        characterId: "aruna",
+        characterName: "ARUNA",
+        characterRole: "Arsitek Utama Sistem Logic City",
+        badgeId: "fc_architect",
+        badgeName: "Flowchart Architect",
+        badgeIcon: "📐",
+        themeColor: "electric",
+        summary: "Mengenal fungsi flowchart, 5 simbol dasar (Terminator, Process, Input/Output, Decision, Flowline), dan pembacaan alur.",
+        story: [
+          {
+            expr: "normal",
+            speaker: "ARUNA",
+            text: "Selamat datang di puncak kota, Flowchart District! Aku ARUNA, arsitek utama Logic City. Sebelum seluruh distrik terhubung kembali, kita harus memetakan cetak biru alur sistem menggunakan FLOWCHART.",
+            visual: {
+              slideNum: "SLIDE 1 • PENGERTIAN",
+              title: "APA ITU FLOWCHART (DIAGRAM ALIR)?",
+              badge: "VISUALISASI ALGORITMA",
+              points: [
+                { icon: "📐", head: "Bagan Visual", desc: "Menggambarkan urutan langkah algoritma memakai simbol geometris standar." },
+                { icon: "👀", head: "Mudah Dibaca", desc: "Memudahkan programmer & tim memahami logika tanpa membaca kode panjang." }
+              ],
+              example: "Algoritma (Teks) ➔ Diterjemahkan ke Flowchart (Diagram Simbol) ➔ Kode Program",
+              takeaway: "Flowchart adalah cetak biru visual dari sebuah algoritma."
+            }
+          },
+          {
+            expr: "normal",
+            speaker: "ARUNA",
+            text: "Mengapa flowchart sangat penting? Karena diagram visual memudahkan programmer maupun orang awam memahami alur logika program dengan cepat tanpa tersesat dalam baris kode yang panjang!",
+            visual: {
+              slideNum: "SLIDE 2 • SIMBOL WAJIB",
+              title: "5 SIMBOL DASAR FLOWCHART",
+              badge: "STANDAR INTERNASIONAL",
+              points: [
+                { icon: "⬭", head: "Terminator (Oval)", desc: "Menandai titik Mulai dan Selesai." },
+                { icon: "▱", head: "Input / Output (Jajar Genjang)", desc: "Membaca masukan data atau menampilkan hasil." },
+                { icon: "▭", head: "Process (Persegi Panjang)", desc: "Menghitung rumus atau mengolah data." },
+                { icon: "◇", head: "Decision (Belah Ketupat)", desc: "Percabangan kondisi (punya 2 cabang: Ya / Tidak)." },
+                { icon: "➔", head: "Flowline (Garis Panah)", desc: "Menunjukkan arah aliran eksekusi langkah." }
+              ],
+              example: "Tips Hafal: Oval = Awal/Akhir | Jajar Genjang = Masuk/Keluar | Kotak = Hitung | Belah Ketupat = Tanya Kondisi",
+              takeaway: "Setiap bentuk simbol punya fungsi khusus dan tidak boleh tertukar."
+            }
+          },
+          {
+            expr: "happy",
+            speaker: "ARUNA",
+            text: "Perhatikan cara membacanya: Alur selalu dimulai dari simbol Terminator 'Mulai', mengikuti arah panah Flowline (biasanya dari atas ke bawah), dan berakhir pada Terminator 'Selesai'.",
+            visual: {
+              slideNum: "SLIDE 3 • ATURAN MEMBACA ALUR",
+              title: "CONTOH FLOWCHART LUAS PERSEGI",
+              badge: "ALUR VISUAL",
+              points: [
+                { icon: "⬇️", head: "Arah Standar", desc: "Dibaca dari atas ke bawah (top-to-bottom) atau kiri ke kanan mengikuti garis panah (Flowline)." },
+                { icon: "🧮", head: "Urutan Simbol", desc: "Mulai (Oval) ➔ Input Sisi (Jajar Genjang) ➔ Hitung Luas (Persegi Panjang) ➔ Cetak (Jajar Genjang) ➔ Selesai (Oval)." },
+                { icon: "🔀", head: "Cabang Decision", desc: "Simbol Belah Ketupat wajib memiliki minimal 2 panah keluar berlabel Ya (True) dan Tidak (False)." }
+              ],
+              example: "(Mulai) ➔ [Input Sisi] ➔ [Luas = Sisi × Sisi] ➔ [Tampilkan Luas] ➔ (Selesai)",
+              takeaway: "Flowchart yang baik selalu memiliki titik Mulai, alur panah jelas, dan titik Selesai."
+            }
+          },
+          {
+            expr: "normal",
+            speaker: "ARUNA",
+            text: "Simbol Decision (Belah Ketupat) sangat spesial karena memiliki satu jalur masuk dan dua jalur keluar: satu untuk kondisi YA (True) dan satu lagi untuk TIDAK (False).",
+            checkpoint: {
+              question: "Pertanyaan Arsitek ARUNA: Jika kita ingin menuliskan langkah 'Hitung Total = Harga × Jumlah' pada flowchart, simbol apa yang wajib dipakai?",
+              options: [
+                "Oval (Terminator)",
+                "Persegi Panjang (Process)",
+                "Belah Ketupat (Decision)"
+              ],
+              correct: 1,
+              feedback: "Brilian! Semua operasi perhitungan matematika dan pengolahan data menggunakan simbol Process (Persegi Panjang)."
+            }
+          },
+          {
+            expr: "happy",
+            speaker: "ARUNA",
+            text: "Luar biasa! Sekarang bantu aku menyusun 5 simbol cetak biru sistem utama Logic City agar tidak ada simbol yang tertukar!"
+          }
+        ],
+        mission: {
+          title: "Misi ARUNA: Rancang Cetak Biru Flowchart Logic City",
+          instruction: "Pilih simbol flowchart yang paling tepat untuk setiap tahapan alur sistem berikut!",
+          slots: [
+            { step: "1. Titik awal dimulainya sistem ('Mulai')", expected: "Terminator (Oval)" },
+            { step: "2. Membaca masukan data dari pengguna ('Input Nilai')", expected: "Input/Output (Jajar Genjang)" },
+            { step: "3. Memeriksa syarat kondisi ('Apakah Nilai >= 80?')", expected: "Decision (Belah Ketupat)" },
+            { step: "4. Menghitung rumus skor akhir ('Skor = Nilai + Bonus')", expected: "Process (Persegi Panjang)" },
+            { step: "5. Menghubungkan arah langkah dari satu simbol ke simbol berikutnya", expected: "Flowline (Garis Panah)" }
+          ]
+        },
+        quiz: [
+          {
+            bloom: "C1",
+            q: "Dalam pembuatan diagram alir (Flowchart), terdapat simbol standar berbentuk oval atau kapsul yang wajib diletakkan di bagian paling awal ('Mulai') dan paling akhir ('Selesai'). Disebut apakah simbol tersebut?",
+            opts: [
+              "Process",
+              "Decision",
+              "Terminator",
+              "Flowline"
+            ],
+            ans: 2,
+            exp: "Simbol Terminator berbentuk oval berfungsi untuk menandai titik awal (Mulai) dan titik akhir (Selesai) sebuah flowchart."
+          },
+          {
+            bloom: "C1",
+            q: "Setiap simbol di dalam flowchart dihubungkan oleh garis berpanah yang disebut Flowline. Apakah fungsi utama dari simbol Flowline dalam diagram alir?",
+            opts: [
+              "Menghias tampilan diagram alir agar terlihat lebih berwarna dan menarik",
+              "Menunjukkan arah aliran urutan eksekusi langkah dari satu simbol ke simbol berikutnya",
+              "Menandai akhir dari sebuah proses perhitungan matematika",
+              "Menghitung nilai rata-rata dari sekumpulan angka yang dimasukkan"
+            ],
+            ans: 1,
+            exp: "Flowline (garis panah) berfungsi memandu pembaca mengikuti arah aliran urutan proses secara tepat."
+          },
+          {
+            bloom: "C2",
+            q: "Sebelum menulis kode program yang kompleks, programmer sering membuat Flowchart terlebih dahulu. Apakah manfaat utama penggunaan Flowchart dalam perancangan algoritma?",
+            opts: [
+              "Mempercepat kecepatan koneksi internet pada perangkat komputer",
+              "Menggambarkan alur logika algoritma secara visual menggunakan simbol standar agar mudah dipahami dan diperiksa",
+              "Menghapus virus dan malware yang ada di dalam sistem operasi",
+              "Menggantikan fungsi perangkat keras keyboard dan mouse saat mengetik kode"
+            ],
+            ans: 1,
+            exp: "Flowchart memvisualisasikan langkah-langkah algoritma secara grafis sehingga alur logika mudah dipahami dan dianalisis."
+          },
+          {
+            bloom: "C2",
+            q: "Algoritma dan Flowchart sering dipelajari secara bersamaan pada materi Informatika Fase E. Bagaimanakah hubungan yang paling tepat antara Algoritma dan Flowchart?",
+            opts: [
+              "Keduanya merupakan dua konsep yang saling bertentangan dan tidak berhubungan",
+              "Algoritma adalah rancangan langkah logis penyelesaian masalahnya, sedangkan Flowchart adalah bentuk representasi visualnya",
+              "Flowchart harus digambar terlebih dahulu sebelum masalahnya diketahui",
+              "Algoritma hanya boleh digunakan apabila programmer tidak bisa menggambar Flowchart"
+            ],
+            ans: 1,
+            exp: "Flowchart menerjemahkan langkah-langkah logis dari sebuah algoritma ke dalam bentuk diagram simbol grafis yang terstandarisasi."
+          },
+          {
+            bloom: "C2",
+            q: "Simbol Belah Ketupat (Decision) memiliki peran khusus dalam flowchart. Berapakah jumlah minimal garis panah keluar dari simbol Decision dan apa alasannya?",
+            opts: [
+              "1 panah keluar, karena setiap langkah hanya memiliki satu tujuan lanjutan",
+              "2 panah keluar, untuk memisahkan jalur cabang kondisi Ya (True) dan Tidak (False)",
+              "4 panah keluar, mengikuti jumlah sudut pada bangun datar belah ketupat",
+              "Tidak memiliki panah keluar karena merupakan titik akhir program"
+            ],
+            ans: 1,
+            exp: "Simbol Decision mengevaluasi syarat kondisi dua arah (True/False), sehingga wajib memiliki minimal dua panah keluar."
+          },
+          {
+            bloom: "C3",
+            q: "Dalam menyusun flowchart program menghitung luas persegi panjang, kita memerlukan langkah 'Input Panjang dan Lebar' serta 'Tampilkan Hasil Luas'. Simbol apakah yang tepat untuk kedua langkah tersebut?",
+            opts: [
+              "Jajar Genjang (Input/Output)",
+              "Belah Ketupat (Decision)",
+              "Persegi Panjang (Process)",
+              "Oval (Terminator)"
+            ],
+            ans: 0,
+            exp: "Baik proses pemasukan data (Input) maupun penampilan hasil keluaran (Output) menggunakan simbol Jajar Genjang."
+          },
+          {
+            bloom: "C3",
+            q: "Seorang siswa ingin menggambar langkah perhitungan rumus keliling lingkaran: 'K = 2 × 3.14 × r' ke dalam flowchart. Simbol apakah yang harus ia gunakan untuk menuliskan rumus tersebut?",
+            opts: [
+              "Terminator (Oval)",
+              "Input/Output (Jajar Genjang)",
+              "Process (Persegi Panjang)",
+              "Decision (Belah Ketupat)"
+            ],
+            ans: 2,
+            exp: "Seluruh operasi pengolahan data dan perhitungan rumus matematika diletakkan di dalam simbol Process (Persegi Panjang)."
+          },
+          {
+            bloom: "C3",
+            q: "Agar diagram alir mudah dibaca oleh orang lain maupun anggota tim, bagaimanakah arah pembacaan standar yang baik dalam menggambar sebuah flowchart?",
+            opts: [
+              "Mengalir dari bawah ke atas dan dari kanan ke kiri",
+              "Mengalir secara teratur dari atas ke bawah (top-to-bottom) dan dari kiri ke kanan",
+              "Melingkar dari bagian tengah halaman menuju ke pinggir",
+              "Bebas dimulai dari sudut halaman mana saja tanpa aturan arah"
+            ],
+            ans: 1,
+            exp: "Standar penulisan flowchart mengalir secara alami dari atas ke bawah atau dari kiri ke kanan mengikuti panah Flowline."
+          },
+          {
+            bloom: "C4",
+            q: "Seorang siswa menggambar simbol Persegi Panjang untuk menuliskan langkah pertanyaan: 'Apakah Suhu Tubuh > 37?'. Analisislah mengapa penggunaan simbol tersebut keliru secara aturan flowchart!",
+            opts: [
+              "Karena suhu tubuh manusia tidak boleh diukur di dalam sebuah flowchart",
+              "Karena pengecekan syarat kondisi yang bercabang Ya/Tidak wajib menggunakan Belah Ketupat (Decision), bukan Persegi Panjang",
+              "Karena setiap pertanyaan kondisi seharusnya menggunakan simbol Oval (Terminator)",
+              "Karena di dalam flowchart tidak diperbolehkan menulis tanda tanya"
+            ],
+            ans: 1,
+            exp: "Persegi Panjang hanya untuk proses/perhitungan, sedangkan pengecekan kondisi bercabang wajib menggunakan simbol Decision (Belah Ketupat)."
+          },
+          {
+            bloom: "C4",
+            q: "Perhatikan rancangan urutan simbol flowchart berikut: Oval ('Mulai') ➔ Persegi Panjang ('Luas = p × l') ➔ Jajar Genjang ('Input p, l') ➔ Oval ('Selesai'). Analisislah dua kesalahan logika pada flowchart tersebut!",
+            opts: [
+              "Process menghitung Luas dilakukan sebelum Input p dan l diterima, serta hasil Luas belum ditampilkan (Output)",
+              "Simbol 'Mulai' seharusnya berbentuk Jajar Genjang dan 'Selesai' berbentuk Persegi Panjang",
+              "Rumus luas persegi panjang seharusnya ditulis p + l di dalam Belah Ketupat",
+              "Tidak ada kesalahan logika sama sekali karena semua simbol sudah terhubung panah"
+            ],
+            ans: 0,
+            exp: "Data p dan l harus di-Input lebih dulu sebelum dihitung pada Process, dan hasilnya harus ditampilkan lewat Output sebelum Selesai."
+          }
+        ]      }
+    ];
+
+    /* 10-Round Multiplayer Basketball Battle Question Bank */
+    const MULTIPLAYER_QUESTIONS = [
+      {
+        q: "Urutan langkah-langkah logis dan sistematis untuk menyelesaikan masalah disebut...",
+        opts: ["Algoritma", "Hardware", "Browser", "Database"],
+        ans: 0
+      },
+      {
+        q: "Struktur algoritma yang menjalankan instruksi satu per satu secara berurutan dari awal hingga akhir adalah...",
+        opts: ["Percabangan", "Sekuensial", "Perulangan", "Acak"],
+        ans: 1
+      },
+      {
+        q: "Simbol flowchart berbentuk Belah Ketupat (Diamond) berfungsi untuk...",
+        opts: ["Mulai & Selesai", "Perhitungan Rumus", "Pengambilan Keputusan (Decision)", "Input Data"],
+        ans: 2
+      },
+      {
+        q: "Jika syarat kelulusan adalah IF (nilai >= 75), maka siswa dengan nilai 75 akan dinyatakan...",
+        opts: ["Tidak Lulus", "Lulus", "Error", "Mengulang"],
+        ans: 1
+      },
+      {
+        q: "Jenis perulangan yang paling tepat ketika jumlah pengulangan sudah diketahui pasti sejak awal adalah...",
+        opts: ["WHILE", "IF-ELSE", "FOR", "FLOWLINE"],
+        ans: 2
+      },
+      {
+        q: "Simbol Jajar Genjang pada flowchart digunakan untuk proses...",
+        opts: ["Input dan Output", "Mulai dan Selesai", "Percabangan", "Menghitung Luas"],
+        ans: 0
+      },
+      {
+        q: "Kondisi perulangan yang tidak pernah bernilai False akan menyebabkan...",
+        opts: ["Syntax Error", "Infinite Loop", "Sekuensial", "Terminator"],
+        ans: 1
+      },
+      {
+        q: "Simbol Oval pada awal dan akhir diagram alir disebut...",
+        opts: ["Process", "Flowline", "Terminator", "Connector"],
+        ans: 2
+      },
+      {
+        q: "Operator perbandingan yang berarti 'lebih kecil atau sama dengan' adalah...",
+        opts: [">=", "==", "!=", "<="],
+        ans: 3
+      },
+      {
+        q: "Karakteristik algoritma yang mewajibkan setiap langkah jelas dan tidak bermakna ganda disebut...",
+        opts: ["Definiteness", "Finiteness", "Infinite", "Randomness"],
+        ans: 0
+      }
+    ];
+
+    const BADGES_META = [
+      { id: "seq_master", name: "Sequence Master", icon: "⚙️", desc: "Menyelesaikan Sequence District (Skor Kuis ≥ 80)" },
+      { id: "dec_maker", name: "Decision Maker", icon: "🛡️", desc: "Menyelesaikan Decision District (Skor Kuis ≥ 80)" },
+      { id: "loop_explorer", name: "Loop Explorer", icon: "🔄", desc: "Menyelesaikan Loop District (Skor Kuis ≥ 80)" },
+      { id: "fc_architect", name: "Flowchart Architect", icon: "📐", desc: "Menyelesaikan Flowchart District (Skor Kuis ≥ 80)" },
+      { id: "city_hero", name: "Logic City Hero", icon: "👑", desc: "Menuntaskan ke-4 distrik & Final Logic Core Restoration" }
+    ];
+
+    /* ============================================================================
+       4. PERSISTENT STATE (LOCALSTORAGE) & RUNTIME STATE
+       ============================================================================ */
+    const STORAGE_KEY = "logic_city_quest_v2";
+    const PLAYERS_STORAGE_KEY = "logic_city_players_v1";
+    const TEACHER_ACCESS_CODE = "123456";
+    const BLOOM_LABELS = {
+      C1: "Mengingat",
+      C2: "Memahami",
+      C3: "Menerapkan",
+      C4: "Menganalisis"
+    };
+
+    const DEFAULT_STATE = {
+      playerName: "",
+      screen: "landing", // landing | register | dashboard | story | mission | quiz | final | hero | achievements | multiplayer
+      activeDistrictId: 1,
+      districts: {
+        1: { storyDone: false, missionDone: false, bestScore: 0, passed: false },
+        2: { storyDone: false, missionDone: false, bestScore: 0, passed: false },
+        3: { storyDone: false, missionDone: false, bestScore: 0, passed: false },
+        4: { storyDone: false, missionDone: false, bestScore: 0, passed: false }
+      },
+      finalCompleted: false,
+      finalScore: 0,
+      badges: []
+    };
+
+    let state = loadState();
+
+    // Ephemeral interaction state
+    let runtime = {
+      storyStep: 0,
+      checkpointAnswered: false,
+      checkpointSelected: null,
+      // Mission states
+      m1Order: [],
+      m2Answers: {},
+      m3Answers: {},
+      m4Answers: {},
+      missionChecked: false,
+      // Quiz states
+      quizIdx: 0,
+      quizAnswers: [],
+      quizSubmitted: false,
+      // Final challenge state
+      finalAnswers: {},
+      finalSubmitted: false,
+      // Multiplayer Basketball state
+      mpPhase: "setup", // setup | play | gameover
+      mpP1Name: "Tim Biru",
+      mpP2Name: "Tim Ungu",
+      mpRound: 0,
+      mpP1Score: 0,
+      mpP2Score: 0,
+      mpActiveTeam: null, // null (open buzz) | 'blue' | 'purple'
+      mpLockedTeams: [],
+      mpRoundFeedback: null,
+      mpBallAnim: null,
+      teacherAuthorized: false
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(saved);
+        return {
+          ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+          ...parsed,
+          districts: {
+            ...JSON.parse(JSON.stringify(DEFAULT_STATE.districts)),
+            ...(parsed.districts || {})
+          }
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function getPlayerKey(name) {
+      return String(name || "").trim().toLowerCase();
+    }
+
+    function getPlayersMap() {
+      try {
+        const raw = localStorage.getItem(PLAYERS_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function savePlayersMap(map) {
+      try {
+        localStorage.setItem(PLAYERS_STORAGE_KEY, JSON.stringify(map));
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const key = getPlayerKey(state.playerName);
+        if (key) {
+          const map = getPlayersMap();
+          map[key] = JSON.parse(JSON.stringify(state));
+          savePlayersMap(map);
+        }
+      } catch (e) {}
+      updateHUD();
+    }
+
+    function getTotalScore() {
+      let sum = 0;
+      for (let i = 1; i <= 4; i++) sum += state.districts[i].bestScore || 0;
+      sum += state.finalScore || 0;
+      return sum;
+    }
+
+    function getCompletedDistrictCount() {
+      let count = 0;
+      for (let i = 1; i <= 4; i++) if (state.districts[i].passed) count++;
+      return count;
+    }
+
+    function isDistrictUnlocked(id) {
+      if (id === 1) return true;
+      return state.districts[id - 1]?.passed === true;
+    }
+
+    function awardBadge(badgeId) {
+      if (!state.badges.includes(badgeId)) {
+        state.badges.push(badgeId);
+        const meta = BADGES_META.find(b => b.id === badgeId);
+        if (meta) showToast(`🏅 Badge Baru Terbuka: ${meta.name}!`, 'success');
+      }
+    }
+
+    function updateHUD() {
+      const hud = document.getElementById('hud-navbar');
+      if (state.screen === 'landing' || state.screen === 'register') {
+        hud.classList.add('hidden');
+        return;
+      }
+      hud.classList.remove('hidden');
+      document.getElementById('hud-player-name').textContent = state.playerName || 'Explorer';
+      document.getElementById('hud-total-score').textContent = getTotalScore();
+      document.getElementById('hud-badge-count').textContent = state.badges.length;
+    }
+
+    /* ============================================================================
+       5. UI HELPERS (TOASTS & MODALS)
+       ============================================================================ */
+    function showToast(msg, type = 'info') {
+      const box = document.getElementById('toast-box');
+      const el = document.createElement('div');
+      const themes = {
+        info: 'bg-white border-electric text-navy',
+        success: 'bg-emerald-50 border-emerald-400 text-emerald-950',
+        warning: 'bg-amber-50 border-amber-400 text-amber-950',
+        error: 'bg-rose-50 border-rose-400 text-rose-950'
+      };
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl border-2 shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2.5 animate-slide-up ${themes[type] || themes.info}`;
+      el.innerHTML = `<span>${type === 'success' ? '✨' : type === 'warning' ? '⚠️' : type === 'error' ? '❌' : '💡'}</span><span>${msg}</span>`;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        el.style.transition = 'all 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 3200);
+    }
+
+    function openHowToPlayModal() {
+      SoundFX.click();
+      const overlay = document.getElementById('modal-overlay');
+      const content = document.getElementById('modal-content');
+      content.innerHTML = `
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-electric/15 text-electric flex items-center justify-center text-lg">📘</span>
+            <h3 class="text-xl font-extrabold text-navy">Panduan Petualangan Logic City</h3>
+          </div>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-navy font-bold">✕</button>
+        </div>
+        <div class="space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <div class="p-3.5 rounded-2xl bg-lightblue/80 border border-blue-200">
+            <strong class="text-navy block mb-0.5">1. Jelajahi 4 Distrik Secara Berurutan</strong>
+            Mulai dari <em>Sequence District</em> bersama RIKO, lalu buka <em>Decision</em>, <em>Loop</em>, hingga <em>Flowchart District</em>.
+          </div>
+          <div class="p-3.5 rounded-2xl bg-lavender/70 border border-purple-200">
+            <strong class="text-navy block mb-0.5">2. Story Mode + Misi Interaktif</strong>
+            Ikuti dialog karakter, jawab pertanyaan kecil di tengah cerita, dan selesaikan misi perbaikan sistem distrik.
+          </div>
+          <div class="p-3.5 rounded-2xl bg-cyan-50 border border-cyan-200">
+            <strong class="text-navy block mb-0.5">3. Quiz Challenge (Minimal Skor 80)</strong>
+            Kerjakan 10 soal penerapan di setiap distrik. Raih skor minimal <strong>80/100</strong> untuk meraih Badge dan membuka distrik berikutnya!
+          </div>
+          <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
+            <strong class="text-navy block mb-0.5">4. Mode Multiplayer: Basketball Battle 🏀</strong>
+            Tantang temanmu beradu cepat menjawab soal algoritma di satu perangkat atau gunakan Mode Guru di depan kelas!
+          </div>
+        </div>
+        <div class="mt-6 text-right">
+          <button onclick="closeModal()" class="btn-primary px-6 py-2.5 rounded-xl font-bold text-sm">Siap Bermain!</button>
+        </div>
+      `;
+      overlay.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.add('hidden');
+    }
+
+    function openTeacherGateModal() {
+      SoundFX.click();
+      const overlay = document.getElementById('modal-overlay');
+      const content = document.getElementById('modal-content');
+      content.innerHTML = `
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-violet/15 text-violet flex items-center justify-center text-lg">🔒</span>
+            <h3 class="text-xl font-extrabold text-navy">Akses Khusus Guru</h3>
+          </div>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-navy font-bold">✕</button>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+          Menu <strong>Battle Arena (2P)</strong> hanya dapat diakses oleh <strong>Guru</strong> untuk memandu pertandingan kelas. Masukkan kode akses guru untuk membuka arena.
+        </p>
+        <form onsubmit="submitTeacherGate(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-navy uppercase tracking-wider mb-1.5">Kode Akses Guru</label>
+            <input
+              type="password"
+              id="teacher-gate-code"
+              placeholder="Masukkan kode guru..."
+              required
+              class="w-full px-4 py-3 rounded-2xl bg-lightblue/60 border-2 border-blue-200 focus:border-violet focus:bg-white text-navy font-bold text-sm outline-none transition"
+            />
+          </div>
+          <div class="flex justify-end gap-2.5">
+            <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy font-bold text-xs sm:text-sm">Batal</button>
+            <button type="submit" class="btn-violet px-6 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm">Buka Battle Arena 🔓</button>
+          </div>
+        </form>
+      `;
+      overlay.classList.remove('hidden');
+      setTimeout(() => document.getElementById('teacher-gate-code')?.focus(), 50);
+    }
+
+    function submitTeacherGate(e) {
+      e.preventDefault();
+      const code = (document.getElementById('teacher-gate-code')?.value || '').trim();
+      if (code === TEACHER_ACCESS_CODE) {
+        runtime.teacherAuthorized = true;
+        closeModal();
+        SoundFX.levelUp();
+        showToast('Akses Guru terverifikasi! Battle Arena dibuka.', 'success');
+        navigate('multiplayer');
+      } else {
+        SoundFX.wrong();
+        showToast('Kode akses guru salah! Hanya guru yang dapat membuka Battle Arena.', 'error');
+      }
+    }
+
+    function lockTeacherArena() {
+      runtime.teacherAuthorized = false;
+      SoundFX.click();
+      showToast('Mode Guru dikunci kembali.', 'info');
+      navigate(state.playerName ? 'dashboard' : 'landing');
+    }
+
+    function confirmResetGame() {
+      SoundFX.click();
+      const overlay = document.getElementById('modal-overlay');
+      const content = document.getElementById('modal-content');
+      content.innerHTML = `
+        <h3 class="text-lg font-extrabold text-navy mb-2">Ulangi Petualangan dari Awal?</h3>
+        <p class="text-sm text-slate-600 mb-6">Semua progres distrik, skor, dan badge akan diatur ulang menjadi 0. Apakah kamu yakin?</p>
+        <div class="flex justify-end gap-3">
+          <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy font-bold text-sm">Batal</button>
+          <button onclick="executeReset()" class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm">Ya, Reset Progres</button>
+        </div>
+      `;
+      overlay.classList.remove('hidden');
+    }
+
+    function executeReset() {
+      closeModal();
+      const savedName = state.playerName;
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      state.playerName = savedName;
+      state.screen = savedName ? 'dashboard' : 'landing';
+      saveState();
+      showToast('Progres berhasil diatur ulang!', 'info');
+      render();
+    }
+
+    /* ============================================================================
+       6. NAVIGATION CONTROLLER
+       ============================================================================ */
+    function navigate(screen, districtId = null) {
+      SoundFX.click();
+      if (districtId !== null) {
+        if (!isDistrictUnlocked(districtId)) {
+          showToast(`Selesaikan Distrik ${districtId - 1} (Skor Kuis ≥ 80) terlebih dahulu!`, 'warning');
+          return;
+        }
+        state.activeDistrictId = districtId;
+      }
+
+      if (screen === 'dashboard' && !state.playerName) {
+        state.screen = 'register';
+        saveState();
+        render();
+        return;
+      }
+
+      if (screen === 'story') {
+        runtime.storyStep = 0;
+        runtime.checkpointAnswered = false;
+        runtime.checkpointSelected = null;
+      } else if (screen === 'mission') {
+        initMissionRuntime(state.activeDistrictId);
+      } else if (screen === 'quiz') {
+        runtime.quizIdx = 0;
+        runtime.quizAnswers = [];
+        runtime.quizSubmitted = false;
+      } else if (screen === 'final') {
+        if (getCompletedDistrictCount() < 4) {
+          showToast('Selesaikan seluruh 4 distrik terlebih dahulu untuk membuka Final Challenge!', 'warning');
+          return;
+        }
+        runtime.finalAnswers = {};
+        runtime.finalSubmitted = false;
+      } else if (screen === 'multiplayer') {
+        if (!runtime.teacherAuthorized) {
+          openTeacherGateModal();
+          return;
+        }
+        runtime.mpPhase = 'setup';
+      }
+
+      state.screen = screen;
+      saveState();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+    }
+
+    /* ============================================================================
+       7. SCREEN A: LANDING PAGE — WELCOME TO LOGIC CITY
+       ============================================================================ */
+    function renderLanding() {
+      const hasProgress = Boolean(state.playerName);
+      return `
+        <div class="min-h-[84vh] flex flex-col items-center justify-center py-6 animate-slide-up">
+          <div class="max-w-4xl w-full text-center">
+            <!-- Top Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-blue-200 shadow-sm text-electric text-xs font-mono font-bold mb-5">
+              <span class="w-2 h-2 rounded-full bg-cyber animate-ping"></span>
+              INFORMATIKA SMA/MA KELAS X • ADVENTURE SIMULATION
+            </div>
+
+            <!-- Title & Tagline -->
+            <h1 class="text-4xl sm:text-6xl font-extrabold text-navy tracking-tight leading-tight mb-2">
+              Welcome to <span class="text-transparent bg-clip-text bg-gradient-to-r from-electric via-cyber to-violet">Logic City</span>
+            </h1>
+            <p class="text-base sm:text-xl font-mono font-bold text-violet tracking-widest uppercase mb-6">
+              Algorithm Quest • Learn. Play. Think.
+            </p>
+
+            <!-- Futuristic City Skyline + Greeting Character Card -->
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 mb-8 relative overflow-hidden">
+              <!-- Decorative Futuristic City Skyline SVG -->
+              <svg class="w-full h-36 sm:h-44 mb-4" viewBox="0 0 800 180" fill="none">
+                <defs>
+                  <linearGradient id="skyGlow" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#35D6E8" stop-opacity="0.25"/>
+                    <stop offset="100%" stop-color="#398BFF" stop-opacity="0.02"/>
+                  </linearGradient>
+                  <linearGradient id="towerGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#398BFF"/>
+                    <stop offset="100%" stop-color="#8B70F5"/>
+                  </linearGradient>
+                </defs>
+                <ellipse cx="400" cy="155" rx="360" ry="22" fill="url(#skyGlow)"/>
+                <!-- Futuristic Towers -->
+                <rect x="70" y="65" width="48" height="90" rx="8" fill="#CBE7FF"/>
+                <rect x="135" y="40" width="60" height="115" rx="10" fill="#B5D8FF"/>
+                <rect x="215" y="75" width="44" height="80" rx="8" fill="#DCD6FF"/>
+                <!-- Central Logic Spire -->
+                <rect x="365" y="18" width="70" height="137" rx="14" fill="url(#towerGrad)"/>
+                <circle cx="400" cy="45" r="14" fill="#FFFFFF" fill-opacity="0.9"/>
+                <circle cx="400" cy="45" r="7" fill="#35D6E8"/>
+                <!-- Right Towers -->
+                <rect x="540" y="55" width="56" height="100" rx="10" fill="#B5D8FF"/>
+                <rect x="615" y="35" width="64" height="120" rx="10" fill="#DCD6FF"/>
+                <rect x="695" y="70" width="46" height="85" rx="8" fill="#CBE7FF"/>
+                <!-- Hologram Rings -->
+                <ellipse cx="400" cy="24" rx="55" ry="8" stroke="#35D6E8" stroke-width="2" stroke-dasharray="6 4"/>
+                <!-- Monorail Track -->
+                <path d="M20 132 Q400 112 780 132" stroke="#35D6E8" stroke-width="3" fill="none"/>
+                <rect x="260" y="117" width="46" height="12" rx="6" fill="#172B4D"/>
+                <rect x="268" y="120" width="30" height="5" rx="2.5" fill="#35D6E8"/>
+              </svg>
+
+              <div class="flex flex-col sm:flex-row items-center justify-center gap-5 text-left max-w-2xl mx-auto">
+                <div class="animate-float shrink-0">
+                  ${renderCharacterSVG('riko', 'happy', 'w-24 h-24 sm:w-28 sm:h-28')}
+                </div>
+                <div class="bg-lightblue/85 border border-blue-200 rounded-2xl p-4 sm:p-5">
+                  <span class="text-[11px] font-mono font-bold text-electric uppercase">Transmisi Masuk • RIKO</span>
+                  <p class="text-navy text-xs sm:text-sm font-medium leading-relaxed mt-1">
+                    "Halo Penjelajah! Seluruh distrik di <strong>Logic City</strong> berjalan menggunakan algoritma, namun sistem kami sedang mengalami gangguan. Ayo bantu aku, Veya, Kiro, dan Aruna memulihkan kota ini!"
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+              <button onclick="navigate(Boolean(state.playerName) ? 'dashboard' : 'register')" class="btn-primary animate-pulse-glow px-8 py-4 rounded-2xl font-extrabold text-sm sm:text-base flex items-center gap-2.5">
+                <span>🚀 ${hasProgress ? 'CONTINUE ADVENTURE' : 'START ADVENTURE'}</span>
+              </button>
+              <button onclick="openHowToPlayModal()" class="px-6 py-4 rounded-2xl bg-white hover:bg-lightblue text-navy border-2 border-blue-200 font-extrabold text-sm sm:text-base shadow-sm transition">
+                📘 HOW TO PLAY
+              </button>
+              <button onclick="navigate('curriculum')" class="px-6 py-4 rounded-2xl bg-cyan-50 hover:bg-cyan-100 text-cyan-950 border-2 border-cyan-300 font-extrabold text-sm sm:text-base shadow-sm transition">
+                📋 INFO KURIKULUM & CP 2025
+              </button>
+              <button onclick="navigate('multiplayer')" class="btn-violet px-6 py-4 rounded-2xl font-extrabold text-sm sm:text-base flex items-center gap-2">
+                <span>🔒 BATTLE ARENA (KHUSUS GURU)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ============================================================================
+       8. SCREEN B: REGISTRATION PAGE
+       ============================================================================ */
+    function renderRegister() {
+      const playersMap = getPlayersMap();
+      const savedPlayers = Object.values(playersMap).filter(p => p && p.playerName);
+
+      return `
+        <div class="min-h-[76vh] flex items-center justify-center py-6 animate-pop">
+          <div class="glass-panel rounded-3xl max-w-md w-full p-7 sm:p-9 text-center">
+            <div class="mx-auto mb-4 flex justify-center">
+              ${renderCharacterSVG('riko', 'happy', 'w-24 h-24')}
+            </div>
+            <span class="px-3 py-1 rounded-full bg-lightblue text-electric font-mono text-xs font-bold">IDENTITAS PENJELAJAH</span>
+            <h2 class="text-2xl font-extrabold text-navy mt-2">Siapa Nama Panggilanmu?</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 mb-6">
+              Data permainan disimpan per nama pemain. Jika sudah pernah bermain, masukkan namamu yang sama untuk melanjutkan progres!
+            </p>
+
+            <form onsubmit="submitRegistration(event)" class="space-y-4 text-left">
+              <div>
+                <label class="block text-xs font-bold text-navy uppercase tracking-wider mb-1.5">Nama Panggilan Siswa</label>
+                <input
+                  type="text"
+                  id="reg-nickname"
+                  value="${escapeHtml(state.playerName)}"
+                  placeholder="Contoh: Rafi / Nadia"
+                  required
+                  maxlength="25"
+                  class="w-full px-4 py-3.5 rounded-2xl bg-lightblue/60 border-2 border-blue-200 focus:border-electric focus:bg-white text-navy font-bold text-sm outline-none transition"
+                />
+              </div>
+              <button type="submit" class="w-full btn-primary py-3.5 rounded-2xl font-extrabold text-sm sm:text-base">
+                Masuk ke Logic City ➔
+              </button>
+            </form>
+
+            ${savedPlayers.length > 0 ? `
+              <div class="mt-5 pt-4 border-t border-blue-100 text-left">
+                <span class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">💾 Lanjutkan Profil Tersimpan:</span>
+                <div class="flex flex-wrap gap-2">
+                  ${savedPlayers.map(p => {
+                    const doneCount = [1,2,3,4].filter(id => p.districts && p.districts[id]?.passed).length;
+                    return `
+                      <button
+                        type="button"
+                        onclick="selectSavedPlayer('${escapeHtml(p.playerName)}')"
+                        class="px-3 py-1.5 rounded-xl bg-lightblue hover:bg-blue-200/70 border border-blue-200 text-xs font-bold text-navy transition flex items-center gap-1.5"
+                      >
+                        <span>👤 ${escapeHtml(p.playerName)}</span>
+                        <span class="text-[10px] font-mono text-electric">(${doneCount}/4)</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            <button onclick="navigate('landing')" class="mt-4 text-xs font-bold text-slate-500 hover:text-navy">
+              ← Kembali ke Halaman Awal
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectSavedPlayer(name) {
+      const input = document.getElementById('reg-nickname');
+      if (input) input.value = name;
+      loadOrStartPlayer(name);
+    }
+
+    function loadOrStartPlayer(val) {
+      const key = getPlayerKey(val);
+      const map = getPlayersMap();
+      if (map[key]) {
+        const loaded = map[key];
+        state = {
+          ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+          ...loaded,
+          playerName: val,
+          districts: {
+            ...JSON.parse(JSON.stringify(DEFAULT_STATE.districts)),
+            ...(loaded.districts || {})
+          }
+        };
+        state.screen = 'dashboard';
+        saveState();
+        SoundFX.levelUp();
+        showToast(`Selamat datang kembali, ${val}! Progres permainanmu berhasil dimuat.`, 'success');
+      } else {
+        state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        state.playerName = val;
+        state.screen = 'dashboard';
+        saveState();
+        SoundFX.levelUp();
+        showToast(`Selamat datang di Logic City, ${val}!`, 'success');
+      }
+      render();
+    }
+
+    function submitRegistration(e) {
+      e.preventDefault();
+      const val = document.getElementById('reg-nickname').value.trim();
+      if (!val) return;
+      loadOrStartPlayer(val);
+    }
+
+    /* ============================================================================
+       9. SCREEN C: GAME DASHBOARD — MAP OF LOGIC CITY
+       ============================================================================ */
+    function renderDashboard() {
+      const completed = getCompletedDistrictCount();
+      const totalScore = getTotalScore();
+      const progressPct = Math.round(((completed + (state.finalCompleted ? 1 : 0)) / 5) * 100);
+      const finalUnlocked = completed === 4;
+
+      return `
+        <div class="space-y-7 animate-slide-up">
+          <!-- Player Status & City Health Banner -->
+          <div class="glass-panel rounded-3xl p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="px-3 py-1 rounded-full bg-electric/15 text-electric font-mono text-xs font-bold">MAP OF LOGIC CITY</span>
+                <button onclick="navigate('register')" class="text-xs font-bold text-violet hover:underline">✏️ Ubah Nama</button>
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-navy">
+                Halo, <span class="text-electric">${escapeHtml(state.playerName)}</span>!
+              </h1>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                Pilih distrik yang terbuka untuk mengikuti cerita interaktif, menyelesaikan misi, dan menaklukkan kuis!
+              </p>
+            </div>
+
+            <!-- Stats Pills -->
+            <div class="grid grid-cols-3 gap-3 bg-lightblue/80 p-3.5 rounded-2xl border border-blue-200/80 shrink-0">
+              <div class="text-center px-2">
+                <span class="text-[11px] font-bold text-slate-500 uppercase block">Pemulihan Kota</span>
+                <span class="text-xl sm:text-2xl font-extrabold font-mono text-electric">${progressPct}%</span>
+              </div>
+              <div class="text-center px-2 border-x border-blue-200">
+                <span class="text-[11px] font-bold text-slate-500 uppercase block">Total Skor</span>
+                <span class="text-xl sm:text-2xl font-extrabold font-mono text-navy">${totalScore}</span>
+              </div>
+              <div class="text-center px-2">
+                <span class="text-[11px] font-bold text-slate-500 uppercase block">Badge</span>
+                <span class="text-xl sm:text-2xl font-extrabold font-mono text-violet">${state.badges.length}/5</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive District Map Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            ${DISTRICTS.map(d => {
+              const dst = state.districts[d.id];
+              const unlocked = isDistrictUnlocked(d.id);
+              const stepProgress = (dst.storyDone ? 35 : 0) + (dst.missionDone ? 35 : 0) + (dst.passed ? 30 : 0);
+
+              return `
+                <div class="glass-panel rounded-3xl p-6 transition-all duration-200 ${unlocked ? 'hover:-translate-y-1 hover:shadow-xl' : 'opacity-75 bg-slate-100/80'} flex flex-col justify-between">
+                  <div>
+                    <!-- Top Row -->
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                      <span class="px-3 py-1 rounded-xl bg-navy text-white font-mono text-xs font-bold">LEVEL 0${d.id}</span>
+                      ${!unlocked
+                        ? `<span class="px-3 py-1 rounded-full bg-slate-200 text-slate-600 text-xs font-bold">🔒 Terkunci</span>`
+                        : dst.passed
+                        ? `<span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-bold">✅ Pulih (${d.badgeIcon} ${d.badgeName})</span>`
+                        : `<span class="px-3 py-1 rounded-full bg-cyan-100 text-cyan-900 border border-cyan-300 text-xs font-bold">⚡ Aktif</span>`
+                      }
+                    </div>
+
+                    <!-- Character & District Info -->
+                    <div class="flex items-center gap-4 mb-4">
+                      <div class="shrink-0">
+                        ${renderCharacterSVG(d.characterId, dst.passed ? 'happy' : 'normal', 'w-20 h-20')}
+                      </div>
+                      <div>
+                        <h2 class="text-xl font-extrabold text-navy">${d.name}</h2>
+                        <p class="text-xs font-bold text-electric">${d.subtitle}</p>
+                        <p class="text-xs text-slate-500 mt-0.5">Pemandu: <strong class="text-navy">${d.characterName}</strong> (${d.characterRole})</p>
+                      </div>
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">${d.summary}</p>
+
+                    <!-- Progress Bar -->
+                    <div class="mb-4">
+                      <div class="flex justify-between text-[11px] font-bold mb-1">
+                        <span class="text-slate-500">Progres Distrik</span>
+                        <span class="text-electric font-mono">${stepProgress}% • Skor Terbaik: ${dst.bestScore}/100</span>
+                      </div>
+                      <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-electric to-cyber rounded-full transition-all duration-500" style="width: ${stepProgress}%"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Action Footer -->
+                  <div class="pt-4 border-t border-blue-100 flex flex-wrap items-center justify-between gap-2">
+                    ${!unlocked ? `
+                      <span class="text-xs font-bold text-slate-500">Selesaikan Level 0${d.id - 1} (Skor ≥ 80) untuk membuka</span>
+                    ` : `
+                      <button onclick="navigate('story', ${d.id})" class="btn-primary px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm flex items-center gap-1.5">
+                        <span>${dst.passed ? '↻ Ulangi Level' : dst.storyDone ? 'Lanjutkan Misi' : '▶ Mulai Cerita'}</span>
+                      </button>
+                      ${dst.missionDone ? `
+                        <button onclick="navigate('quiz', ${d.id})" class="px-4 py-2.5 rounded-xl bg-lavender hover:bg-purple-200 text-navy font-extrabold text-xs transition">
+                          📝 Kuis Level
+                        </button>
+                      ` : ''}
+                    `}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- FINAL CHALLENGE & MULTIPLAYER QUICK CARDS -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Final Challenge Card -->
+            <div class="holo-card rounded-3xl p-6 flex flex-col sm:flex-row items-center justify-between gap-5">
+              <div>
+                <span class="px-3 py-1 rounded-full bg-violet/15 text-violet font-mono text-xs font-bold">FINAL CHALLENGE</span>
+                <h3 class="text-xl font-extrabold text-navy mt-2">Logic Core Restoration</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                  ${finalUnlocked
+                    ? 'Keempat distrik telah pulih! Gabungkan seluruh kemampuan algoritmamu bersama 4 pemandu untuk menyalakan Inti Logic City.'
+                    : `Tuntaskan semua 4 distrik terlebih dahulu (${completed}/4 selesai) untuk membuka tantangan terakhir.`}
+                </p>
+              </div>
+              <button
+                onclick="navigate('final')"
+                ${!finalUnlocked ? 'disabled' : ''}
+                class="btn-violet px-6 py-3.5 rounded-2xl font-extrabold text-xs sm:text-sm shrink-0 disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                ${state.finalCompleted ? '👑 Lihat Halaman Hero' : finalUnlocked ? '⚡ Mulai Final' : '🔒 Terkunci'}
+              </button>
+            </div>
+
+            <!-- Multiplayer Arena Card (Teacher Only) -->
+            <div class="glass-panel rounded-3xl p-6 border-2 border-purple-200 flex flex-col sm:flex-row items-center justify-between gap-5">
+              <div>
+                <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-mono text-xs font-bold">🔒 KHUSUS GURU • 2 PLAYERS</span>
+                <h3 class="text-xl font-extrabold text-navy mt-2">🏀 Basketball Battle Arena</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                  Adu cepat menjawab 10 ronde pertanyaan algoritma & flowchart di kelas! Menu ini hanya dapat dibuka oleh Guru.
+                </p>
+              </div>
+              <button onclick="navigate('multiplayer')" class="btn-primary px-6 py-3.5 rounded-2xl font-extrabold text-xs sm:text-sm shrink-0">
+                🔒 Masuk Arena (Guru)
+              </button>
+            </div>
+          </div>
+
+          <!-- Bottom Utility Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs">
+            <div class="flex flex-wrap items-center gap-4">
+              <button onclick="openHowToPlayModal()" class="font-bold text-electric hover:underline">📘 Petunjuk Permainan</button>
+              <button onclick="navigate('curriculum')" class="font-bold text-cyan-700 hover:underline">📋 Info Kurikulum, CP 2025, Asesmen & 8 Profil Lulusan</button>
+            </div>
+            <button onclick="confirmResetGame()" class="font-bold text-rose-500 hover:underline">↻ Reset Progres Saya</button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ============================================================================
+       10. SCREEN D: STORY MODE — VISUAL NOVEL DIALOGUE & MINI CHECKPOINTS
+       ============================================================================ */
+    function renderStory() {
+      const d = DISTRICTS.find(x => x.id === state.activeDistrictId);
+      const stepIdx = runtime.storyStep;
+      const slide = d.story[stepIdx];
+      const totalSlides = d.story.length;
+      const pct = Math.round(((stepIdx + 1) / totalSlides) * 100);
+
+      const canProceed = !slide.checkpoint || runtime.checkpointAnswered;
+
+      return `
+        <div class="max-w-4xl mx-auto space-y-5 animate-slide-up">
+          <!-- Story Top Progress Bar -->
+          <div class="glass-panel rounded-2xl p-4 flex items-center justify-between gap-4">
+            <button onclick="navigate('dashboard')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy font-bold text-xs">
+              ← Peta Kota
+            </button>
+            <div class="flex-1 max-w-md">
+              <div class="flex justify-between text-[11px] font-bold text-navy mb-1">
+                <span>LEVEL 0${d.id}: ${d.name}</span>
+                <span class="font-mono text-electric">Dialog ${stepIdx + 1}/${totalSlides}</span>
+              </div>
+              <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-electric to-cyber transition-all duration-300" style="width: ${pct}%"></div>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-lightblue text-electric font-mono text-xs font-bold hidden sm:inline">STORY MODE</span>
+          </div>
+
+          <!-- Visual Novel Character Dialogue Box (ATAS) -->
+          <div class="glass-panel rounded-3xl p-6 sm:p-7 border-2 border-blue-200/90 relative">
+            <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5">
+              <div class="shrink-0 animate-float">
+                ${renderCharacterSVG(d.characterId, slide.expr || 'normal', 'w-28 h-28 sm:w-32 sm:h-32')}
+              </div>
+              <div class="flex-1 w-full">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="px-3 py-1 rounded-xl bg-navy text-white font-extrabold text-xs tracking-wide">${slide.speaker}</span>
+                  <span class="text-xs text-slate-500 font-semibold">${d.characterRole}</span>
+                </div>
+                <p class="text-navy text-sm sm:text-base leading-relaxed font-medium min-h-[4.5rem]">
+                  "${slide.text}"
+                </p>
+
+                <!-- Dialogue Controls -->
+                <div class="mt-5 pt-4 border-t border-blue-100 flex items-center justify-between gap-3">
+                  <button
+                    onclick="prevStorySlide()"
+                    ${stepIdx === 0 ? 'disabled' : ''}
+                    class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-navy font-bold text-xs sm:text-sm transition"
+                  >
+                    ← KEMBALI
+                  </button>
+
+                  ${stepIdx < totalSlides - 1 ? `
+                    <button
+                      onclick="nextStorySlide()"
+                      ${!canProceed ? 'disabled' : ''}
+                      class="btn-primary px-6 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm"
+                    >
+                      LANJUTKAN ➔
+                    </button>
+                  ` : `
+                    <button
+                      onclick="finishStoryAndStartMission()"
+                      class="btn-violet px-6 py-3 rounded-xl font-extrabold text-xs sm:text-sm"
+                    >
+                      🛠️ MULAI MISI DISTRIK ➔
+                    </button>
+                  `}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PowerPoint-Style Visual Slide Panel (BAWAH) -->
+          ${slide.visual ? (slide.visual.points ? `
+            <div class="holo-card rounded-3xl p-5 sm:p-6 animate-pop border-2 border-cyan-300/80 shadow-lg">
+              <!-- Slide Header Bar -->
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-cyan-200/80">
+                <div>
+                  ${slide.visual.slideNum ? `<span class="text-[10px] font-mono font-bold text-violet uppercase block">${slide.visual.slideNum}</span>` : ''}
+                  <h3 class="text-sm sm:text-base font-extrabold text-navy tracking-tight">${slide.visual.title}</h3>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-electric text-white text-[10px] font-mono font-bold shadow-sm">${slide.visual.badge}</span>
+              </div>
+
+              <!-- Slide Bullet Cards Grid -->
+              <div class="grid grid-cols-1 ${slide.visual.points.length >= 3 ? 'sm:grid-cols-2' : ''} gap-3 mb-4">
+                ${slide.visual.points.map(pt => `
+                  <div class="bg-white/90 rounded-2xl p-3.5 border border-blue-100 shadow-sm flex items-start gap-3">
+                    <span class="w-8 h-8 rounded-xl bg-lightblue text-base flex items-center justify-center shrink-0">${pt.icon}</span>
+                    <div>
+                      <strong class="text-xs sm:text-sm font-extrabold text-navy block">${pt.head}</strong>
+                      <p class="text-xs text-slate-600 leading-relaxed mt-0.5">${pt.desc}</p>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+
+              <!-- Visual Example / Flow Strip -->
+              ${slide.visual.example ? `
+                <div class="bg-navy text-cyan-200 font-mono text-xs p-3.5 rounded-2xl mb-3 leading-relaxed">
+                  <span class="text-[10px] uppercase tracking-wider text-amber-300 font-bold block mb-1">💡 Contoh / Alur Visual:</span>
+                  ${slide.visual.example}
+                </div>
+              ` : ''}
+
+              <!-- Key Takeaway Footer -->
+              ${slide.visual.takeaway ? `
+                <div class="bg-emerald-50 border border-emerald-200 text-emerald-950 rounded-xl px-3.5 py-2.5 text-xs font-bold flex items-center gap-2">
+                  <span>📌</span>
+                  <span>Inti Slide: ${slide.visual.takeaway}</span>
+                </div>
+              ` : ''}
+            </div>
+          ` : `
+            <div class="holo-card rounded-3xl p-6 animate-pop">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-mono font-extrabold text-electric tracking-wider">${slide.visual.title}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-electric text-white text-[10px] font-mono font-bold">${slide.visual.badge}</span>
+              </div>
+              <pre class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-navy font-semibold bg-white/80 p-4 rounded-2xl border border-cyan-200 leading-relaxed">${slide.visual.content}</pre>
+            </div>
+          `) : ''}
+
+          <!-- Interactive Mini Checkpoint (If present on current slide) -->
+          ${slide.checkpoint ? `
+            <div class="glass-panel rounded-3xl p-6 border-2 border-violet/40 animate-pop">
+              <span class="px-3 py-1 rounded-full bg-violet/15 text-violet font-mono text-xs font-bold">⚡ INTERACTIVE CHECKPOINT</span>
+              <h3 class="text-base sm:text-lg font-extrabold text-navy mt-2 mb-4">${slide.checkpoint.question}</h3>
+              <div class="space-y-2.5">
+                ${slide.checkpoint.options.map((opt, idx) => {
+                  const chosen = runtime.checkpointSelected === idx;
+                  const isRight = idx === slide.checkpoint.correct;
+                  let cls = "bg-white border-blue-200 text-navy hover:border-electric";
+                  if (runtime.checkpointAnswered) {
+                    if (isRight) cls = "bg-emerald-50 border-emerald-500 text-emerald-950 font-bold";
+                    else if (chosen) cls = "bg-rose-50 border-rose-400 text-rose-900";
+                  }
+                  return `
+                    <button
+                      onclick="answerStoryCheckpoint(${idx})"
+                      class="w-full text-left p-3.5 rounded-2xl border-2 text-xs sm:text-sm transition flex items-center gap-3 ${cls}"
+                    >
+                      <span class="w-6 h-6 rounded-full bg-lightblue text-electric font-mono font-bold text-xs flex items-center justify-center shrink-0">
+                        ${String.fromCharCode(65 + idx)}
+                      </span>
+                      <span>${opt}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              ${runtime.checkpointAnswered ? `
+                <div class="mt-4 p-3.5 rounded-2xl bg-emerald-100/80 border border-emerald-300 text-emerald-950 text-xs sm:text-sm font-medium">
+                  ✨ ${slide.checkpoint.feedback}
+                </div>
+              ` : ''}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function answerStoryCheckpoint(idx) {
+      const d = DISTRICTS.find(x => x.id === state.activeDistrictId);
+      const cp = d.story[runtime.storyStep].checkpoint;
+      runtime.checkpointSelected = idx;
+      if (idx === cp.correct) {
+        runtime.checkpointAnswered = true;
+        SoundFX.correct();
+        showToast('Jawaban tepat! Kamu bisa melanjutkan cerita.', 'success');
+      } else {
+        SoundFX.wrong();
+        showToast('Kurang tepat, coba pilih jawaban lainnya!', 'warning');
+      }
+      render();
+    }
+
+    function prevStorySlide() {
+      if (runtime.storyStep > 0) {
+        SoundFX.click();
+        runtime.storyStep--;
+        runtime.checkpointAnswered = true;
+        render();
+      }
+    }
+
+    function nextStorySlide() {
+      const d = DISTRICTS.find(x => x.id === state.activeDistrictId);
+      if (runtime.storyStep < d.story.length - 1) {
+        SoundFX.click();
+        runtime.storyStep++;
+        runtime.checkpointAnswered = false;
+        runtime.checkpointSelected = null;
+        render();
+      }
+    }
+
+    function finishStoryAndStartMission() {
+      state.districts[state.activeDistrictId].storyDone = true;
+      saveState();
+      navigate('mission', state.activeDistrictId);
+    }
+
+    /* ============================================================================
+       11. INTERACTIVE DISTRICT MISSIONS (PRE-QUIZ HANDS-ON PRACTICE)
+       ============================================================================ */
+    function initMissionRuntime(districtId) {
+      runtime.missionChecked = false;
+      const d = DISTRICTS.find(x => x.id === districtId);
+      if (districtId === 1) {
+        runtime.m1Order = [...d.mission.correctOrder].sort(() => Math.random() - 0.5);
+        if (runtime.m1Order.every((v, i) => v === d.mission.correctOrder[i])) runtime.m1Order.reverse();
+      } else if (districtId === 2) {
+        runtime.m2Answers = {};
+      } else if (districtId === 3) {
+        runtime.m3Answers = {};
+      } else if (districtId === 4) {
+        runtime.m4Answers = {};
+      }
+    }
+
+    function renderMission() {
+      const d = DISTRICTS.find(x => x.id === state.activeDistrictId);
+      let bodyHTML = '';
+      let isPassed = false;
+
+      if (d.id === 1) {
+        isPassed = runtime.missionChecked && d.mission.correctOrder.every((step, i) => runtime.m1Order[i] === step);
+        bodyHTML = `
+          <div class="space-y-2.5">
+            ${runtime.m1Order.map((item, idx) => {
+              const ok = item === d.mission.correctOrder[idx];
+              return `
+                <div class="p-3.5 rounded-2xl border-2 flex items-center justify-between gap-3 ${
+                  runtime.missionChecked
+                    ? ok ? 'bg-emerald-50 border-emerald-400' : 'bg-rose-50 border-rose-400'
+                    : 'bg-white border-blue-200'
+                }">
+                  <div class="flex items-center gap-3">
+                    <span class="w-7 h-7 rounded-lg bg-electric text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">${idx + 1}</span>
+                    <span class="text-xs sm:text-sm font-bold text-navy">${item}</span>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button onclick="moveM1(${idx}, -1)" ${idx === 0 || runtime.missionChecked ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg bg-lightblue hover:bg-blue-200 disabled:opacity-30 text-navy font-bold text-xs">▲</button>
+                    <button onclick="moveM1(${idx}, 1)" ${idx === runtime.m1Order.length - 1 || runtime.missionChecked ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg bg-lightblue hover:bg-blue-200 disabled:opacity-30 text-navy font-bold text-xs">▼</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (d.id === 2) {
+        const allSelected = d.mission.scenarios.every((_, i) => runtime.m2Answers[i]);
+        isPassed = runtime.missionChecked && d.mission.scenarios.every((s, i) => runtime.m2Answers[i] === s.correct);
+        bodyHTML = `
+          <div class="space-y-4">
+            ${d.mission.scenarios.map((sc, idx) => {
+              const chosen = runtime.m2Answers[idx];
+              const ok = chosen === sc.correct;
+              return `
+                <div class="p-4 rounded-2xl border-2 ${runtime.missionChecked ? (ok ? 'bg-emerald-50 border-emerald-400' : 'bg-rose-50 border-rose-400') : 'bg-white border-blue-200'}">
+                  <div class="font-mono text-xs bg-navy text-cyber p-2.5 rounded-xl mb-2">${sc.rule}</div>
+                  <p class="text-xs sm:text-sm font-bold text-navy mb-3">Kondisi Masuk: ${sc.input}</p>
+                  <div class="grid grid-cols-2 gap-2.5">
+                    ${sc.options.map(op => `
+                      <button
+                        ${runtime.missionChecked ? 'disabled' : ''}
+                        onclick="runtime.m2Answers[${idx}] = '${op}'; render();"
+                        class="py-2.5 px-3 rounded-xl border-2 font-extrabold text-xs transition ${
+                          chosen === op ? 'bg-electric text-white border-electric' : 'bg-lightblue/60 text-navy border-blue-200 hover:border-electric'
+                        }"
+                      >${op}</button>
+                    `).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (d.id === 3) {
+        isPassed = runtime.missionChecked && d.mission.tasks.every((t, i) => runtime.m3Answers[i] === t.correct);
+        bodyHTML = `
+          <div class="space-y-4">
+            ${d.mission.tasks.map((task, idx) => {
+              const chosen = runtime.m3Answers[idx];
+              const ok = chosen === task.correct;
+              return `
+                <div class="p-4 rounded-2xl border-2 ${runtime.missionChecked ? (ok ? 'bg-emerald-50 border-emerald-400' : 'bg-rose-50 border-rose-400') : 'bg-white border-blue-200'}">
+                  <p class="text-xs sm:text-sm font-bold text-navy mb-3">${idx + 1}. ${task.label}</p>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    ${task.options.map(op => `
+                      <button
+                        ${runtime.missionChecked ? 'disabled' : ''}
+                        onclick="runtime.m3Answers[${idx}] = '${op}'; render();"
+                        class="py-2.5 px-3 rounded-xl border-2 font-mono font-bold text-xs transition ${
+                          chosen === op ? 'bg-electric text-white border-electric' : 'bg-lightblue/60 text-navy border-blue-200 hover:border-electric'
+                        }"
+                      >${op}</button>
+                    `).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (d.id === 4) {
+        isPassed = runtime.missionChecked && d.mission.slots.every((s, i) => runtime.m4Answers[i] === s.expected);
+        const choices = [
+          "Terminator (Oval)",
+          "Input/Output (Jajar Genjang)",
+          "Process (Persegi Panjang)",
+          "Decision (Belah Ketupat)",
+          "Flowline (Garis Panah)"
+        ];
+        bodyHTML = `
+          <div class="space-y-3">
+            ${d.mission.slots.map((slot, idx) => {
+              const chosen = runtime.m4Answers[idx] || "";
+              const ok = chosen === slot.expected;
+              return `
+                <div class="p-4 rounded-2xl border-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
+                  runtime.missionChecked ? (ok ? 'bg-emerald-50 border-emerald-400' : 'bg-rose-50 border-rose-400') : 'bg-white border-blue-200'
+                }">
+                  <span class="text-xs sm:text-sm font-bold text-navy">${slot.step}</span>
+                  <select
+                    ${runtime.missionChecked ? 'disabled' : ''}
+                    onchange="runtime.m4Answers[${idx}] = this.value; render();"
+                    class="p-2.5 rounded-xl bg-lightblue border-2 border-blue-200 text-navy font-bold text-xs outline-none focus:border-electric"
+                  >
+                    <option value="">-- Pilih Simbol --</option>
+                    ${choices.map(c => `<option value="${c}" ${chosen === c ? 'selected' : ''}>${c}</option>`).join('')}
+                  </select>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="max-w-4xl mx-auto space-y-6 animate-slide-up">
+          <div class="glass-panel rounded-3xl p-6 sm:p-7 flex flex-col sm:flex-row items-center gap-5">
+            ${renderCharacterSVG(d.characterId, isPassed ? 'happy' : 'normal', 'w-24 h-24 shrink-0')}
+            <div>
+              <span class="px-3 py-1 rounded-full bg-violet/15 text-violet font-mono text-xs font-bold">DISTRICT MISSION • LEVEL 0${d.id}</span>
+              <h1 class="text-xl sm:text-2xl font-extrabold text-navy mt-1">${d.mission.title}</h1>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">${d.mission.instruction}</p>
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-3xl p-6">
+            ${bodyHTML}
+
+            <div class="mt-6 pt-5 border-t border-blue-100 flex flex-wrap items-center justify-between gap-3">
+              <button onclick="navigate('story', ${d.id})" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy font-bold text-xs sm:text-sm">
+                ← Baca Ulang Cerita
+              </button>
+
+              ${!runtime.missionChecked ? `
+                <button onclick="verifyMission(${d.id})" class="btn-primary px-6 py-3 rounded-xl font-extrabold text-xs sm:text-sm">
+                  Periksa Hasil Misi ✓
+                </button>
+              ` : isPassed ? `
+                <button onclick="completeMissionGoQuiz(${d.id})" class="btn-violet px-6 py-3 rounded-xl font-extrabold text-xs sm:text-sm">
+                  📝 Lanjut ke Quiz Challenge (10 Soal) ➔
+                </button>
+              ` : `
+                <button onclick="runtime.missionChecked = false; render();" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-xs sm:text-sm">
+                  ↻ Perbaiki Misi
+                </button>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function moveM1(idx, delta) {
+      const target = idx + delta;
+      if (target < 0 || target >= runtime.m1Order.length) return;
+      const tmp = runtime.m1Order[idx];
+      runtime.m1Order[idx] = runtime.m1Order[target];
+      runtime.m1Order[target] = tmp;
+      SoundFX.click();
+      render();
+    }
+
+    function verifyMission(districtId) {
+      const d = DISTRICTS.find(x => x.id === districtId);
+      runtime.missionChecked = true;
+      let ok = false;
+      if (districtId === 1) ok = d.mission.correctOrder.every((s, i) => runtime.m1Order[i] === s);
+      if (districtId === 2) ok = d.mission.scenarios.every((s, i) => runtime.m2Answers[i] === s.correct);
+      if (districtId === 3) ok = d.mission.tasks.every((t, i) => runtime.m3Answers[i] === t.correct);
+      if (districtId === 4) ok = d.mission.slots.every((s, i) => runtime.m4Answers[i] === s.expected);
+
+      if (ok) {
+        SoundFX.correct();
+        state.districts[districtId].missionDone = true;
+        saveState();
+        showToast(`Misi ${d.name} berhasil! Sekarang kerjakan Quiz Challenge.`, 'success');
+      } else {
+        SoundFX.wrong();
+        showToast('Masih ada bagian yang belum tepat. Cek kotak berwarna merah!', 'warning');
+      }
+      render();
+    }
+
+    function completeMissionGoQuiz(districtId) {
+      state.districts[districtId].missionDone = true;
+      saveState();
+      navigate('quiz', districtId);
+    }
+
+    /* ============================================================================
+       12. SCREEN E: QUIZ CHALLENGE (10 QUESTIONS PER DISTRICT, PASS >= 80)
+       ============================================================================ */
+    function renderQuiz() {
+      const d = DISTRICTS.find(x => x.id === state.activeDistrictId);
+      if (runtime.quizSubmitted) {
+        return renderQuizResults(d);
+      }
+
+      const qIdx = runtime.quizIdx;
+      const qObj = d.quiz[qIdx];
+      const selectedOpt = runtime.quizAnswers[qIdx];
+      const answeredCount = runtime.quizAnswers.filter(x => x !== undefined).length;
+
+      return `
+        <div class="max-w-3xl mx-auto space-y-6 animate-slide-up">
+          <!-- Quiz Header -->
+          <div class="glass-panel rounded-3xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-electric/15 text-electric font-mono text-xs font-bold">QUIZ CHALLENGE • LEVEL 0${d.id}</span>
+              <h1 class="text-xl sm:text-2xl font-extrabold text-navy mt-1">${d.name}</h1>
+              <p class="text-xs text-slate-500">Syarat Lulus: Minimal <strong class="text-electric">80 Poin</strong> (8 dari 10 soal benar)</p>
+            </div>
+            <div class="text-right">
+              <span class="text-xs font-bold text-slate-500 block">Soal Nomor</span>
+              <span class="text-2xl font-extrabold font-mono text-violet">${qIdx + 1}<span class="text-sm text-slate-400">/10</span></span>
+            </div>
+          </div>
+
+          <!-- Question Card -->
+          <div class="glass-panel rounded-3xl p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-200 font-mono text-[11px] font-extrabold">
+                🧠 Taksonomi Bloom: ${qObj.bloom || 'C1'} (${BLOOM_LABELS[qObj.bloom] || 'Mengingat'})
+              </span>
+            </div>
+            <h2 class="text-base sm:text-lg font-extrabold text-navy leading-relaxed mb-6">
+              ${qIdx + 1}. ${qObj.q}
+            </h2>
+
+            <div class="space-y-3">
+              ${qObj.opts.map((opt, idx) => {
+                const isAnswered = selectedOpt !== undefined;
+                const active = selectedOpt === idx;
+                const isRight = idx === qObj.ans;
+                let btnCls = 'bg-white border-blue-100 text-navy hover:border-electric hover:bg-lightblue/40';
+                let badgeCls = 'bg-lightblue text-electric';
+                if (isAnswered) {
+                  if (isRight) {
+                    btnCls = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-bold shadow-sm';
+                    badgeCls = 'bg-emerald-500 text-white';
+                  } else if (active) {
+                    btnCls = 'bg-rose-50 border-rose-400 text-rose-900 font-bold';
+                    badgeCls = 'bg-rose-500 text-white';
+                  } else {
+                    btnCls = 'bg-slate-50 border-slate-200 text-slate-500 opacity-75';
+                    badgeCls = 'bg-slate-200 text-slate-500';
+                  }
+                }
+                return `
+                  <button
+                    onclick="selectQuizAnswer(${idx})"
+                    ${isAnswered ? 'disabled' : ''}
+                    class="w-full text-left p-4 rounded-2xl border-2 text-xs sm:text-sm font-semibold transition flex items-center gap-3.5 ${btnCls}"
+                  >
+                    <span class="w-7 h-7 rounded-full flex items-center justify-center font-mono font-bold text-xs shrink-0 ${badgeCls}">
+                      ${String.fromCharCode(65 + idx)}
+                    </span>
+                    <span>${opt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${selectedOpt !== undefined ? `
+              <div class="mt-5 p-4 rounded-2xl border-2 animate-pop ${
+                selectedOpt === qObj.ans
+                  ? 'bg-emerald-50 border-emerald-400 text-emerald-950'
+                  : 'bg-rose-50 border-rose-300 text-rose-950'
+              }">
+                <div class="flex items-center gap-2 font-extrabold text-xs sm:text-sm mb-1">
+                  <span>${selectedOpt === qObj.ans ? '🎉 Jawaban Benar! (+10 Poin)' : '❌ Jawaban Kurang Tepat'}</span>
+                </div>
+                <p class="text-xs leading-relaxed">
+                  <strong>💡 Pembahasan Langsung:</strong> ${qObj.exp}
+                </p>
+              </div>
+            ` : ''}
+
+            <!-- Question Navigation Dots -->
+            <div class="flex flex-wrap items-center justify-center gap-1.5 mt-7 pt-5 border-t border-blue-100">
+              ${d.quiz.map((_, i) => {
+                const isDone = runtime.quizAnswers[i] !== undefined;
+                const isCur = i === qIdx;
+                return `
+                  <button
+                    onclick="runtime.quizIdx = ${i}; SoundFX.click(); render();"
+                    class="w-8 h-8 rounded-xl font-mono font-bold text-xs transition ${
+                      isCur
+                        ? 'bg-navy text-white ring-2 ring-electric'
+                        : isDone
+                        ? 'bg-cyber/25 text-navy border border-cyber'
+                        : 'bg-slate-100 text-slate-400'
+                    }"
+                  >${i + 1}</button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Prev / Next / Submit Controls -->
+            <div class="mt-6 flex items-center justify-between gap-3">
+              <button
+                onclick="if(runtime.quizIdx > 0){ runtime.quizIdx--; SoundFX.click(); render(); }"
+                ${qIdx === 0 ? 'disabled' : ''}
+                class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-navy font-bold text-xs sm:text-sm"
+              >
+                ← Sebelumnya
+              </button>
+
+              ${qIdx < 9 ? `
+                <button
+                  onclick="runtime.quizIdx++; SoundFX.click(); render();"
+                  class="btn-primary px-6 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm"
+                >
+                  Soal Berikutnya ➔
+                </button>
+              ` : `
+                <button
+                  onclick="submitDistrictQuiz()"
+                  ${answeredCount < 10 ? 'disabled' : ''}
+                  class="btn-violet px-6 py-3 rounded-xl font-extrabold text-xs sm:text-sm"
+                >
+                  Selesai & Lihat Nilai (${answeredCount}/10)
+                </button>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectQuizAnswer(optIdx) {
+      if (runtime.quizAnswers[runtime.quizIdx] !== undefined) return;
+      const d = DISTRICTS.find(x => x.id === state.activeDistrictId);
+      const qObj = d.quiz[runtime.quizIdx];
+      runtime.quizAnswers[runtime.quizIdx] = optIdx;
+      if (optIdx === qObj.ans) {
+        SoundFX.correct();
+      } else {
+        SoundFX.wrong();
+      }
+      render();
+    }
+
+    function submitDistrictQuiz() {
+      const d = DISTRICTS.find(x => x.id === state.activeDistrictId);
+      let correctCount = 0;
+      d.quiz.forEach((q, i) => {
+        if (runtime.quizAnswers[i] === q.ans) correctCount++;
+      });
+
+      const score = correctCount * 10;
+      const passed = score >= 80;
+      runtime.quizSubmitted = true;
+
+      const dstState = state.districts[d.id];
+      dstState.bestScore = Math.max(dstState.bestScore || 0, score);
+
+      if (passed) {
+        dstState.passed = true;
+        awardBadge(d.badgeId);
+        SoundFX.levelUp();
+      } else {
+        SoundFX.wrong();
+      }
+
+      saveState();
+      render();
+    }
+
+    function renderQuizResults(d) {
+      let correctCount = 0;
+      d.quiz.forEach((q, i) => {
+        if (runtime.quizAnswers[i] === q.ans) correctCount++;
+      });
+      const wrongCount = 10 - correctCount;
+      const score = correctCount * 10;
+      const passed = score >= 80;
+      const nextDistrict = DISTRICTS.find(x => x.id === d.id + 1);
+
+      return `
+        <div class="max-w-4xl mx-auto space-y-6 animate-pop">
+          <!-- Score Celebration / Retry Banner -->
+          <div class="glass-panel rounded-3xl p-7 sm:p-9 text-center border-2 ${passed ? 'border-emerald-400' : 'border-amber-400'}">
+            <div class="flex justify-center mb-3">
+              ${renderCharacterSVG(d.characterId, passed ? 'happy' : 'alert', 'w-24 h-24')}
+            </div>
+
+            <span class="px-3.5 py-1 rounded-full font-mono text-xs font-extrabold ${
+              passed ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+            }">
+              ${passed ? `🎉 MISI DISTRIK BERHASIL • BADGE ${d.badgeName.toUpperCase()} DIRAIH!` : '⚠️ SKOR BELUM MENCAPAI SYARAT KELULUSAN (MIN. 80)'}
+            </span>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-navy font-mono mt-3">${score} <span class="text-lg text-slate-400">/ 100</span></h1>
+
+            <div class="flex items-center justify-center gap-6 mt-3 text-xs sm:text-sm font-bold">
+              <span class="text-emerald-600">✓ Benar: ${correctCount} Soal</span>
+              <span class="text-rose-500">✕ Salah: ${wrongCount} Soal</span>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto mt-3">
+              ${passed
+                ? `Hebat sekali, ${escapeHtml(state.playerName)}! Sistem di ${d.name} kini kembali berjalan normal.`
+                : `Jangan menyerah! Pelajari kembali materi bersama ${d.characterName} lalu ulangi kuis untuk membuka distrik berikutnya.`}
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+              ${passed ? `
+                ${nextDistrict ? `
+                  <button onclick="navigate('story', ${nextDistrict.id})" class="btn-primary px-7 py-3.5 rounded-2xl font-extrabold text-sm">
+                    🚀 Lanjut ke Level 0${nextDistrict.id}: ${nextDistrict.name} ➔
+                  </button>
+                ` : `
+                  <button onclick="navigate('final')" class="btn-violet px-7 py-3.5 rounded-2xl font-extrabold text-sm">
+                    ⚡ Menuju Final Challenge: Logic Core Restoration ➔
+                  </button>
+                `}
+                <button onclick="navigate('dashboard')" class="px-5 py-3.5 rounded-2xl bg-lightblue text-navy font-extrabold text-sm">
+                  🗺️ Peta Logic City
+                </button>
+              ` : `
+                <button onclick="navigate('story', ${d.id})" class="btn-primary px-6 py-3.5 rounded-2xl font-extrabold text-sm">
+                  📖 Pelajari Ulang Materi
+                </button>
+                <button onclick="navigate('quiz', ${d.id})" class="px-6 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-sm">
+                  ↻ Ulangi Kuis
+                </button>
+              `}
+            </div>
+          </div>
+
+          <!-- Detailed Answer Review -->
+          <div class="glass-panel rounded-3xl p-6 sm:p-7">
+            <h3 class="text-lg font-extrabold text-navy mb-4">📋 Pembahasan Lengkap 10 Soal</h3>
+            <div class="space-y-3.5">
+              ${d.quiz.map((q, i) => {
+                const userAns = runtime.quizAnswers[i];
+                const isRight = userAns === q.ans;
+                return `
+                  <div class="p-4 rounded-2xl border-2 ${isRight ? 'bg-emerald-50/70 border-emerald-300' : 'bg-rose-50/70 border-rose-300'}">
+                    <div class="flex items-start justify-between gap-2 mb-1.5">
+                      <div>
+                        <span class="inline-block px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 font-mono text-[10px] font-bold mr-1.5">${q.bloom || 'C1'} • ${BLOOM_LABELS[q.bloom] || ''}</span>
+                        <span class="font-bold text-xs sm:text-sm text-navy">${i + 1}. ${q.q}</span>
+                      </div>
+                      <span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold shrink-0 ${isRight ? 'bg-emerald-200 text-emerald-900' : 'bg-rose-200 text-rose-900'}">
+                        ${isRight ? '+10 Poin' : '0 Poin'}
+                      </span>
+                    </div>
+                    <p class="text-xs text-slate-700">
+                      Jawabanmu: <strong>${q.opts[userAns] || '-'}</strong> ${!isRight ? `• Kunci Jawaban: <strong class="text-emerald-800">${q.opts[q.ans]}</strong>` : ''}
+                    </p>
+                    <p class="text-xs text-slate-600 mt-1.5 bg-white/80 p-2.5 rounded-xl border border-slate-200/80">
+                      💡 <strong>Pembahasan:</strong> ${q.exp}
+                    </p>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ============================================================================
+       13. FINAL CHALLENGE & "THE LOGIC CITY HERO" VICTORY PAGE
+       ============================================================================ */
+    const FINAL_QUESTIONS = [
+      {
+        q: "[Integrasi Sekuensial & Flowchart] Dalam menyusun flowchart program kasir otomatis, urutan simbol yang benar dari awal hingga akhir adalah...",
+        opts: [
+          "Terminator ➔ Input/Output ➔ Process ➔ Input/Output ➔ Terminator",
+          "Process ➔ Terminator ➔ Decision ➔ Flowline ➔ Terminator",
+          "Input/Output ➔ Decision ➔ Terminator ➔ Process"
+        ],
+        ans: 0
+      },
+      {
+        q: "[Integrasi Percabangan & Perulangan] Robot penjaga mengecek 5 pintu secara berurutan (i = 1 sampai 5). Di setiap pintu, IF (pintu == 'TERBUKA') THEN KunciPintu(). Struktur apa saja yang bekerja?",
+        opts: [
+          "Hanya struktur sekuensial tanpa percabangan",
+          "Kombinasi perulangan FOR (5 kali) dan percabangan IF di dalamnya",
+          "Infinite loop tanpa syarat berhenti"
+        ],
+        ans: 1
+      },
+      {
+        q: "[Pemecahan Masalah Inti Kota] Generator Logic City dimulai dari daya = 10. Selama daya < 100, sistem menambah daya sebesar 30 tiap putaran. Pada nilai daya berapa loop berhenti?",
+        opts: [
+          "Berhenti tepat saat daya = 70",
+          "Berhenti saat daya = 100 (setelah 3 kali penambahan)",
+          "Berhenti saat daya = 130"
+        ],
+        ans: 1
+      }
+    ];
+
+    function renderFinalChallenge() {
+      const allAnswered = FINAL_QUESTIONS.every((_, i) => runtime.finalAnswers[i] !== undefined);
+      const allCorrect = runtime.finalSubmitted && FINAL_QUESTIONS.every((q, i) => runtime.finalAnswers[i] === q.ans);
+
+      return `
+        <div class="max-w-3xl mx-auto space-y-6 animate-slide-up">
+          <div class="holo-card rounded-3xl p-6 sm:p-8 text-center">
+            <span class="px-3.5 py-1 rounded-full bg-violet text-white font-mono text-xs font-bold">FINAL BOSS MISSION</span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-navy mt-2">⚡ Logic Core Restoration</h1>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1.5">
+              RIKO, VEYA, KIRO, dan ARUNA telah berkumpul! Selesaikan 3 tantangan integrasi terakhir untuk menyalakan kembali Inti Logic City.
+            </p>
+            <div class="flex justify-center gap-3 mt-4">
+              ${renderCharacterSVG('riko', 'happy', 'w-16 h-16')}
+              ${renderCharacterSVG('veya', 'happy', 'w-16 h-16')}
+              ${renderCharacterSVG('kiro', 'happy', 'w-16 h-16')}
+              ${renderCharacterSVG('aruna', 'happy', 'w-16 h-16')}
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-3xl p-6 sm:p-8 space-y-5">
+            ${FINAL_QUESTIONS.map((fq, idx) => {
+              const chosen = runtime.finalAnswers[idx];
+              const ok = chosen === fq.ans;
+              return `
+                <div class="p-4 rounded-2xl border-2 ${runtime.finalSubmitted ? (ok ? 'bg-emerald-50 border-emerald-400' : 'bg-rose-50 border-rose-400') : 'bg-white border-blue-200'}">
+                  <p class="text-xs sm:text-sm font-extrabold text-navy mb-3">${idx + 1}. ${fq.q}</p>
+                  <div class="space-y-2">
+                    ${fq.opts.map((op, oIdx) => `
+                      <button
+                        ${runtime.finalSubmitted ? 'disabled' : ''}
+                        onclick="runtime.finalAnswers[${idx}] = ${oIdx}; SoundFX.click(); render();"
+                        class="w-full text-left p-3 rounded-xl border-2 text-xs sm:text-sm font-semibold transition ${
+                          chosen === oIdx ? 'bg-violet text-white border-violet' : 'bg-lightblue/50 text-navy border-blue-100 hover:border-violet'
+                        }"
+                      >${op}</button>
+                    `).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+
+            <div class="pt-3 flex justify-between items-center">
+              <button onclick="navigate('dashboard')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-navy font-bold text-xs sm:text-sm">← Kembali</button>
+              ${!runtime.finalSubmitted ? `
+                <button onclick="submitFinalChallenge()" ${!allAnswered ? 'disabled' : ''} class="btn-violet px-7 py-3 rounded-xl font-extrabold text-sm">
+                  Aktifkan Inti Logic City ⚡
+                </button>
+              ` : allCorrect ? `
+                <button onclick="navigate('hero')" class="btn-primary px-7 py-3 rounded-xl font-extrabold text-sm">
+                  👑 Klaim Gelar Logic City Hero ➔
+                </button>
+              ` : `
+                <button onclick="runtime.finalSubmitted = false; render();" class="px-6 py-3 rounded-xl bg-amber-500 text-white font-extrabold text-sm">
+                  ↻ Coba Lagi
+                </button>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function submitFinalChallenge() {
+      runtime.finalSubmitted = true;
+      const ok = FINAL_QUESTIONS.every((q, i) => runtime.finalAnswers[i] === q.ans);
+      if (ok) {
+        state.finalCompleted = true;
+        state.finalScore = 100;
+        awardBadge('city_hero');
+        saveState();
+        SoundFX.levelUp();
+        showToast('SELAMAT! Inti Logic City kembali menyala terang!', 'success');
+      } else {
+        SoundFX.wrong();
+        showToast('Masih ada jawaban yang keliru. Periksa kembali analisis integrasimu!', 'warning');
+      }
+      render();
+    }
+
+    function renderHeroVictory() {
+      const totalScore = getTotalScore();
+      return `
+        <div class="max-w-4xl mx-auto py-4 animate-pop">
+          <div class="glass-panel rounded-3xl p-7 sm:p-10 text-center border-2 border-cyan-300 relative overflow-hidden">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 font-mono text-xs font-extrabold mb-3">
+              👑 VICTORY • THE LOGIC CITY HERO
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-navy mb-2">
+              Logic City Telah Pulih!
+            </h1>
+            <p class="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto mb-6">
+              Terima kasih, <strong class="text-electric">${escapeHtml(state.playerName)}</strong>! Berkat kecerdasan algoritmamu, seluruh sistem di Sequence, Decision, Loop, dan Flowchart District kembali beroperasi 100%!
+            </p>
+
+            <!-- All 4 Characters Gathered Together -->
+            <div class="holo-card rounded-3xl p-6 mb-7">
+              <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-7 mb-4">
+                <div class="text-center">
+                  ${renderCharacterSVG('riko', 'happy', 'w-20 h-20 sm:w-24 sm:h-24')}
+                  <span class="block text-xs font-extrabold text-navy mt-1">RIKO</span>
+                </div>
+                <div class="text-center">
+                  ${renderCharacterSVG('veya', 'happy', 'w-20 h-20 sm:w-24 sm:h-24')}
+                  <span class="block text-xs font-extrabold text-navy mt-1">VEYA</span>
+                </div>
+                <div class="text-center">
+                  ${renderCharacterSVG('kiro', 'happy', 'w-20 h-20 sm:w-24 sm:h-24')}
+                  <span class="block text-xs font-extrabold text-navy mt-1">KIRO</span>
+                </div>
+                <div class="text-center">
+                  ${renderCharacterSVG('aruna', 'happy', 'w-20 h-20 sm:w-24 sm:h-24')}
+                  <span class="block text-xs font-extrabold text-navy mt-1">ARUNA</span>
+                </div>
+              </div>
+              <p class="text-xs sm:text-sm font-bold text-navy italic">
+                "Kamu telah membuktikan bahwa berpikir logis, terstruktur, dan sistematis adalah kunci menguasai teknologi masa depan!"
+              </p>
+            </div>
+
+            <!-- Final Stats Summary -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto mb-7">
+              <div class="p-4 rounded-2xl bg-lightblue border border-blue-200">
+                <span class="text-xs font-bold text-slate-500 block">TOTAL SKOR AKHIR</span>
+                <span class="text-3xl font-extrabold font-mono text-electric">${totalScore}</span>
+              </div>
+              <div class="p-4 rounded-2xl bg-lavender border border-purple-200">
+                <span class="text-xs font-bold text-slate-500 block">DISTRIK SELESAI</span>
+                <span class="text-3xl font-extrabold font-mono text-violet">4 / 4 + CORE</span>
+              </div>
+              <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+                <span class="text-xs font-bold text-slate-500 block">BADGE DIRAIH</span>
+                <span class="text-3xl font-extrabold font-mono text-amber-600">${state.badges.length} / 5</span>
+              </div>
+            </div>
+
+            <!-- Earned Badges Row -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 mb-8">
+              ${BADGES_META.map(b => {
+                const owned = state.badges.includes(b.id);
+                return `
+                  <div class="px-3.5 py-2 rounded-2xl border text-xs font-bold flex items-center gap-2 ${
+                    owned ? 'bg-white border-electric text-navy shadow-sm' : 'bg-slate-100 border-slate-200 text-slate-400'
+                  }">
+                    <span class="text-base">${b.icon}</span>
+                    <span>${b.name}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-4">
+              <button onclick="confirmResetGame()" class="px-6 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-navy font-extrabold text-sm">
+                ↻ PLAY AGAIN (Reset)
+              </button>
+              <button onclick="navigate('dashboard')" class="btn-primary px-7 py-3.5 rounded-2xl font-extrabold text-sm">
+                🗺️ BACK TO CITY
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ============================================================================
+       14. ACHIEVEMENTS & BADGES GALLERY PAGE
+       ============================================================================ */
+    function renderAchievements() {
+      return `
+        <div class="max-w-4xl mx-auto space-y-6 animate-slide-up">
+          <div class="glass-panel rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-mono text-xs font-bold">HALL OF FAME</span>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">Pencapaian & Badge Penjelajah</h1>
+              <p class="text-xs sm:text-sm text-slate-600">Kumpulkan kelima badge kehormatan Logic City dengan menuntaskan setiap distrik.</p>
+            </div>
+            <button onclick="navigate('dashboard')" class="btn-primary px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm">
+              ← Kembali ke Peta Kota
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${BADGES_META.map(b => {
+              const unlocked = state.badges.includes(b.id);
+              return `
+                <div class="glass-panel rounded-3xl p-6 text-center border-2 ${unlocked ? 'border-electric bg-white' : 'border-slate-200 opacity-65'}">
+                  <div class="w-16 h-16 rounded-2xl mx-auto mb-3 flex items-center justify-center text-3xl ${
+                    unlocked ? 'bg-gradient-to-br from-lightblue to-lavender shadow-md' : 'bg-slate-100 grayscale'
+                  }">
+                    ${b.icon}
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold ${
+                    unlocked ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'
+                  }">
+                    ${unlocked ? 'TERBUKA ✓' : 'TERKUNCI 🔒'}
+                  </span>
+                  <h3 class="text-lg font-extrabold text-navy mt-2">${b.name}</h3>
+                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">${b.desc}</p>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /* ============================================================================
+       15. MULTIPLAYER MODE — BASKETBALL BATTLE ARENA (2P + TEACHER MODE)
+       ============================================================================ */
+    function renderMultiplayer() {
+      if (!runtime.teacherAuthorized) {
+        return `
+          <div class="max-w-xl mx-auto glass-panel rounded-3xl p-8 text-center animate-pop border-2 border-amber-300">
+            <span class="text-4xl block mb-3">🔒</span>
+            <h1 class="text-2xl font-extrabold text-navy">Battle Arena Khusus Guru</h1>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2 mb-6">
+              Hanya Guru yang dapat mengakses menu Battle Arena untuk mengelola pertandingan kelas.
+            </p>
+            <div class="flex flex-wrap justify-center gap-3">
+              <button onclick="openTeacherGateModal()" class="btn-violet px-6 py-3 rounded-xl font-extrabold text-sm">
+                🔓 Masukkan Kode Guru
+              </button>
+              <button onclick="navigate(state.playerName ? 'dashboard' : 'landing')" class="px-5 py-3 rounded-xl bg-slate-100 text-navy font-bold text-sm">
+                ← Kembali
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      if (runtime.mpPhase === 'setup') {
+        return `
+          <div class="max-w-2xl mx-auto glass-panel rounded-3xl p-7 sm:p-9 animate-pop">
+            <div class="text-center mb-6">
+              <span class="px-3.5 py-1 rounded-full bg-violet/15 text-violet font-mono text-xs font-bold">2-PLAYER ARENA • 10 ROUNDS</span>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-navy mt-2">🏀 Basketball Battle Arena</h1>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                Dua siswa bertanding cepat menjawab pertanyaan Informatika! Pemain yang menjawab benar lebih dulu menembakkan bola ke ring lawan.
+              </p>
+            </div>
+
+            <form onsubmit="startMultiplayerMatch(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="p-4 rounded-2xl bg-lightblue border-2 border-electric">
+                  <label class="block text-xs font-extrabold text-electric uppercase mb-1.5">🔵 Pemain 1 (Tim Biru)</label>
+                  <input type="text" id="mp-p1" value="${escapeHtml(runtime.mpP1Name)}" required maxlength="18"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blue-200 font-bold text-navy text-sm outline-none focus:border-electric"/>
+                  <span class="text-[11px] text-slate-500 mt-1 block">Tombol Cepat Keyboard: <strong>[A]</strong></span>
+                </div>
+                <div class="p-4 rounded-2xl bg-lavender border-2 border-violet">
+                  <label class="block text-xs font-extrabold text-violet uppercase mb-1.5">🟣 Pemain 2 (Tim Ungu)</label>
+                  <input type="text" id="mp-p2" value="${escapeHtml(runtime.mpP2Name)}" required maxlength="18"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-purple-200 font-bold text-navy text-sm outline-none focus:border-violet"/>
+                  <span class="text-[11px] text-slate-500 mt-1 block">Tombol Cepat Keyboard: <strong>[L]</strong></span>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-950 leading-relaxed">
+                <strong>👨‍🏫 Dukungan Mode Kelas / Guru:</strong> Saat pertanyaan muncul, siswa dapat menekan tombol Buzzer timnya di layar (atau tombol <strong>A</strong> / <strong>L</strong>), atau Guru dapat langsung memilih tim mana yang berhak menjawab di depan kelas!
+              </div>
+
+              <div class="flex items-center justify-between gap-3 pt-2">
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="navigate(state.playerName ? 'dashboard' : 'landing')" class="px-4 py-3 rounded-xl bg-slate-100 text-navy font-bold text-sm">
+                    ← Kembali
+                  </button>
+                  <button type="button" onclick="lockTeacherArena()" class="px-4 py-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs">
+                    🔒 Kunci Mode Guru
+                  </button>
+                </div>
+                <button type="submit" class="btn-primary px-7 py-3.5 rounded-xl font-extrabold text-sm">
+                  Mulai Pertandingan 🏀
+                </button>
+              </div>
+            </form>
+          </div>
+        `;
+      }
+
+      if (runtime.mpPhase === 'gameover') {
+        const p1Win = runtime.mpP1Score > runtime.mpP2Score;
+        const draw = runtime.mpP1Score === runtime.mpP2Score;
+        const winnerText = draw
+          ? "PERTANDINGAN SERI!"
+          : `PEMENANG: ${p1Win ? runtime.mpP1Name.toUpperCase() : runtime.mpP2Name.toUpperCase()}!`;
+
+        return `
+          <div class="max-w-2xl mx-auto glass-panel rounded-3xl p-8 text-center animate-pop border-2 border-cyan-300">
+            <span class="text-4xl">🏆</span>
+            <h1 class="text-2xl sm:text-4xl font-extrabold text-navy mt-2">${winnerText}</h1>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Hasil Akhir 10 Ronde Basketball Battle Arena</p>
+
+            <div class="grid grid-cols-2 gap-4 my-6">
+              <div class="p-5 rounded-2xl bg-lightblue border-2 ${p1Win ? 'border-electric ring-4 ring-electric/20' : 'border-blue-200'}">
+                <span class="text-xs font-extrabold text-electric block">🔵 ${escapeHtml(runtime.mpP1Name)}</span>
+                <span class="text-4xl font-extrabold font-mono text-navy mt-1 block">${runtime.mpP1Score}</span>
+              </div>
+              <div class="p-5 rounded-2xl bg-lavender border-2 ${!p1Win && !draw ? 'border-violet ring-4 ring-violet/20' : 'border-purple-200'}">
+                <span class="text-xs font-extrabold text-violet block">🟣 ${escapeHtml(runtime.mpP2Name)}</span>
+                <span class="text-4xl font-extrabold font-mono text-navy mt-1 block">${runtime.mpP2Score}</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3">
+              <button onclick="runtime.mpPhase = 'setup'; render();" class="btn-primary px-6 py-3 rounded-xl font-extrabold text-sm">
+                ↻ Main Lagi
+              </button>
+              <button onclick="navigate('dashboard')" class="px-6 py-3 rounded-xl bg-slate-100 text-navy font-extrabold text-sm">
+                🗺️ Kembali ke Logic City
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // Active Round Gameplay
+      const qObj = MULTIPLAYER_QUESTIONS[runtime.mpRound];
+      const bothLocked = runtime.mpLockedTeams.includes('blue') && runtime.mpLockedTeams.includes('purple');
+
+      return `
+        <div class="max-w-4xl mx-auto space-y-5 animate-slide-up">
+          <!-- Scoreboard HUD -->
+          <div class="glass-panel rounded-3xl p-4 sm:p-5 grid grid-cols-3 items-center gap-2 text-center">
+            <div class="p-2.5 rounded-2xl bg-lightblue border-2 ${runtime.mpActiveTeam === 'blue' ? 'border-electric ring-4 ring-electric/25' : 'border-blue-200'}">
+              <span class="text-xs font-extrabold text-electric block truncate">🔵 ${escapeHtml(runtime.mpP1Name)}</span>
+              <span class="text-2xl sm:text-3xl font-extrabold font-mono text-navy">${runtime.mpP1Score}</span>
+            </div>
+
+            <div>
+              <span class="px-3 py-1 rounded-full bg-navy text-cyber font-mono text-xs font-bold">RONDE ${runtime.mpRound + 1}/10</span>
+              <button onclick="navigate('dashboard')" class="block mx-auto mt-1.5 text-[11px] font-bold text-slate-400 hover:text-rose-500">Akhiri</button>
+            </div>
+
+            <div class="p-2.5 rounded-2xl bg-lavender border-2 ${runtime.mpActiveTeam === 'purple' ? 'border-violet ring-4 ring-violet/25' : 'border-purple-200'}">
+              <span class="text-xs font-extrabold text-violet block truncate">🟣 ${escapeHtml(runtime.mpP2Name)}</span>
+              <span class="text-2xl sm:text-3xl font-extrabold font-mono text-navy">${runtime.mpP2Score}</span>
+            </div>
+          </div>
+
+          <!-- Futuristic Basketball Court Canvas -->
+          <div class="glass-panel rounded-3xl p-4 relative overflow-hidden bg-gradient-to-b from-sky-50 to-indigo-50 border-2 border-blue-200">
+            <svg class="w-full h-36 sm:h-44" viewBox="0 0 600 180" fill="none">
+              <!-- Court Floor -->
+              <rect x="20" y="135" width="560" height="32" rx="10" fill="#DBEAFE" stroke="#398BFF" stroke-width="2"/>
+              <line x1="300" y1="135" x2="300" y2="167" stroke="#8B70F5" stroke-width="2.5"/>
+              <circle cx="300" cy="151" r="14" stroke="#35D6E8" stroke-width="2"/>
+              <!-- Left Hoop (Blue Target) -->
+              <rect x="26" y="45" width="8" height="95" rx="4" fill="#398BFF"/>
+              <rect x="34" y="52" width="32" height="6" rx="3" fill="#35D6E8"/>
+              <ellipse cx="54" cy="58" rx="14" ry="4" stroke="#F97316" stroke-width="3"/>
+              <!-- Right Hoop (Purple Target) -->
+              <rect x="566" y="45" width="8" height="95" rx="4" fill="#8B70F5"/>
+              <rect x="534" y="52" width="32" height="6" rx="3" fill="#35D6E8"/>
+              <ellipse cx="546" cy="58" rx="14" ry="4" stroke="#F97316" stroke-width="3"/>
+            </svg>
+
+            <!-- Animated Basketball -->
+            <div id="mp-ball" class="absolute bottom-9 left-1/2 -translate-x-1/2 text-3xl select-none ${
+              runtime.mpBallAnim === 'blue' ? 'animate-shot-blue' : runtime.mpBallAnim === 'purple' ? 'animate-shot-purple' : ''
+            }">
+              🏀
+            </div>
+          </div>
+
+          <!-- Question & Buzzer / Answer Area -->
+          <div class="glass-panel rounded-3xl p-6">
+            <h2 class="text-base sm:text-xl font-extrabold text-navy text-center mb-5">
+              ${qObj.q}
+            </h2>
+
+            ${!runtime.mpActiveTeam && !runtime.mpRoundFeedback && !bothLocked ? `
+              <!-- Buzz-In Selection (Student Tap or Teacher Control) -->
+              <div class="text-center mb-3 text-xs font-bold text-slate-500">
+                Siapa yang menjawab lebih dulu? Tekan tombol tim di bawah (atau tombol Keyboard <strong>A</strong> / <strong>L</strong>):
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <button
+                  onclick="mpBuzzIn('blue')"
+                  ${runtime.mpLockedTeams.includes('blue') ? 'disabled' : ''}
+                  class="btn-primary py-5 px-4 rounded-2xl font-extrabold text-sm sm:text-base disabled:opacity-35"
+                >
+                  🔵 ${escapeHtml(runtime.mpP1Name)} JAWAB! [A]
+                </button>
+                <button
+                  onclick="mpBuzzIn('purple')"
+                  ${runtime.mpLockedTeams.includes('purple') ? 'disabled' : ''}
+                  class="btn-violet py-5 px-4 rounded-2xl font-extrabold text-sm sm:text-base disabled:opacity-35"
+                >
+                  🟣 ${escapeHtml(runtime.mpP2Name)} JAWAB! [L]
+                </button>
+              </div>
+            ` : ''}
+
+            ${runtime.mpActiveTeam && !runtime.mpRoundFeedback ? `
+              <div class="mb-3 text-center">
+                <span class="px-4 py-1.5 rounded-full text-xs font-extrabold text-white ${runtime.mpActiveTeam === 'blue' ? 'bg-electric' : 'bg-violet'}">
+                  Giliran Menjawab: ${runtime.mpActiveTeam === 'blue' ? escapeHtml(runtime.mpP1Name) : escapeHtml(runtime.mpP2Name)}
+                </span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${qObj.opts.map((opt, idx) => `
+                  <button
+                    onclick="mpSubmitAnswer(${idx})"
+                    class="p-4 rounded-2xl bg-white hover:bg-lightblue border-2 border-blue-200 hover:border-electric text-navy font-bold text-xs sm:text-sm text-left transition flex items-center gap-3"
+                  >
+                    <span class="w-7 h-7 rounded-full bg-lightblue text-electric font-mono font-bold text-xs flex items-center justify-center shrink-0">
+                      ${String.fromCharCode(65 + idx)}
+                    </span>
+                    <span>${opt}</span>
+                  </button>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            ${runtime.mpRoundFeedback ? `
+              <div class="p-4 rounded-2xl text-center font-bold text-sm ${
+                runtime.mpRoundFeedback.type === 'score' ? 'bg-emerald-100 text-emerald-900 border border-emerald-300' : 'bg-amber-100 text-amber-900 border border-amber-300'
+              }">
+                ${runtime.mpRoundFeedback.msg}
+              </div>
+              <div class="mt-4 text-center">
+                <button onclick="mpNextRound()" class="btn-primary px-7 py-3 rounded-xl font-extrabold text-sm">
+                  ${runtime.mpRound < 9 ? 'Ronde Berikutnya ➔' : 'Lihat Hasil Akhir 🏆'}
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function startMultiplayerMatch(e) {
+      e.preventDefault();
+      runtime.mpP1Name = document.getElementById('mp-p1').value.trim() || 'Tim Biru';
+      runtime.mpP2Name = document.getElementById('mp-p2').value.trim() || 'Tim Ungu';
+      runtime.mpPhase = 'play';
+      runtime.mpRound = 0;
+      runtime.mpP1Score = 0;
+      runtime.mpP2Score = 0;
+      runtime.mpActiveTeam = null;
+      runtime.mpLockedTeams = [];
+      runtime.mpRoundFeedback = null;
+      runtime.mpBallAnim = null;
+      SoundFX.levelUp();
+      render();
+    }
+
+    function mpBuzzIn(team) {
+      if (runtime.mpActiveTeam || runtime.mpLockedTeams.includes(team) || runtime.mpRoundFeedback) return;
+      SoundFX.click();
+      runtime.mpActiveTeam = team;
+      render();
+    }
+
+    function mpSubmitAnswer(optIdx) {
+      const qObj = MULTIPLAYER_QUESTIONS[runtime.mpRound];
+      const team = runtime.mpActiveTeam;
+      const teamName = team === 'blue' ? runtime.mpP1Name : runtime.mpP2Name;
+
+      if (optIdx === qObj.ans) {
+        SoundFX.swish();
+        if (team === 'blue') runtime.mpP1Score++;
+        else runtime.mpP2Score++;
+        runtime.mpBallAnim = team;
+        runtime.mpRoundFeedback = {
+          type: 'score',
+          msg: `🏀 SWISH! Jawaban ${teamName} BENAR (+1 Poin)!`
+        };
+        runtime.mpActiveTeam = null;
+      } else {
+        SoundFX.wrong();
+        runtime.mpLockedTeams.push(team);
+        runtime.mpActiveTeam = null;
+        const otherTeam = team === 'blue' ? 'purple' : 'blue';
+        const otherName = otherTeam === 'blue' ? runtime.mpP1Name : runtime.mpP2Name;
+
+        if (runtime.mpLockedTeams.length >= 2) {
+          runtime.mpRoundFeedback = {
+            type: 'miss',
+            msg: `❌ Kedua tim kurang tepat! Jawaban yang benar adalah: "${qObj.opts[qObj.ans]}".`
+          };
+        } else {
+          showToast(`Jawaban ${teamName} salah! Kesempatan berpindah ke ${otherName}!`, 'warning');
+          runtime.mpActiveTeam = otherTeam;
+        }
+      }
+      render();
+    }
+
+    function mpNextRound() {
+      SoundFX.click();
+      if (runtime.mpRound < 9) {
+        runtime.mpRound++;
+        runtime.mpActiveTeam = null;
+        runtime.mpLockedTeams = [];
+        runtime.mpRoundFeedback = null;
+        runtime.mpBallAnim = null;
+      } else {
+        runtime.mpPhase = 'gameover';
+        SoundFX.levelUp();
+      }
+      render();
+    }
+
+    // Keyboard shortcut support for Multiplayer Buzzer (A = Blue, L = Purple)
+    window.addEventListener('keydown', (e) => {
+      if (state.screen === 'multiplayer' && runtime.mpPhase === 'play' && !runtime.mpActiveTeam && !runtime.mpRoundFeedback) {
+        if (e.key.toLowerCase() === 'a') mpBuzzIn('blue');
+        if (e.key.toLowerCase() === 'l') mpBuzzIn('purple');
+      }
+    });
+
+    /* ============================================================================
+       15B. CURRICULUM, CP 2025, ASSESSMENT & 8 GRADUATE PROFILES SCREEN
+       ============================================================================ */
+    function renderCurriculumInfo() {
+      const profiles = [
+        { num: 1, icon: "🙏", title: "Keimanan dan Ketakwaan terhadap Tuhan YME", desc: "Menumbuhkan sikap jujur, amanah, dan etis dalam belajar serta memanfaatkan teknologi komputasi." },
+        { num: 2, icon: "🇮🇩", title: "Kewargaan", desc: "Memahami peran teknologi dan sistem komputasi yang bertanggung jawab dalam kehidupan bermasyarakat." },
+        { num: 3, icon: "🧠", title: "Penalaran Kritis", desc: "Menganalisis masalah, mengevaluasi kondisi logika (IF-ELSE), menelusuri perulangan, dan menemukan kesalahan algoritma." },
+        { num: 4, icon: "🎨", title: "Kreativitas", desc: "Merancang solusi algoritmik dan memvisualisasikan alur penyelesaian masalah melalui diagram alir (Flowchart)." },
+        { num: 5, icon: "🤝", title: "Kolaborasi", desc: "Bekerja sama dalam diskusi kelas maupun kompetisi tim untuk memecahkan persoalan komputasional." },
+        { num: 6, icon: "🚀", title: "Kemandirian", desc: "Belajar mandiri mengikuti alur cerita interaktif, menyelesaikan misi, dan memperbaiki kesalahan secara reflektif." },
+        { num: 7, icon: "💚", title: "Kesehatan", desc: "Membangun kebiasaan belajar digital yang sehat, fokus, dan terstruktur melalui simulasi pembelajaran." },
+        { num: 8, icon: "💬", title: "Komunikasi", desc: "Menyampaikan ide algoritmik secara terstruktur, jelas, dan tidak ambigu kepada manusia maupun komputer." }
+      ];
+
+      return `
+        <div class="max-w-5xl mx-auto space-y-6 animate-slide-up">
+          <!-- Header -->
+          <div class="glass-panel rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-cyan-100 text-cyan-900 font-mono text-xs font-bold">INFORMASI PEMBELAJARAN • CP TERBARU 2025</span>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-navy mt-2">Kurikulum, Capaian Pembelajaran & Profil Lulusan</h1>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">Acuan resmi media pembelajaran interaktif <strong>Algorithm Quest: The City of Logic</strong>.</p>
+            </div>
+            <button onclick="navigate(state.playerName ? 'dashboard' : 'landing')" class="btn-primary px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm shrink-0">
+              ← Kembali
+            </button>
+          </div>
+
+          <!-- 1. Sasaran Pengguna & Kurikulum -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="glass-panel rounded-3xl p-6">
+              <span class="px-3 py-1 rounded-full bg-lightblue text-electric font-mono text-xs font-bold">1. SASARAN PENGGUNA</span>
+              <h2 class="text-lg font-extrabold text-navy mt-2 mb-3">Diperuntukkan Bagi</h2>
+              <div class="space-y-2.5 text-xs sm:text-sm">
+                <div class="p-3 rounded-2xl bg-lightblue/70 border border-blue-200 flex justify-between">
+                  <span class="font-bold text-slate-600">Jenjang / Kelas</span>
+                  <strong class="text-navy">SMA / MA / SMK — Kelas X</strong>
+                </div>
+                <div class="p-3 rounded-2xl bg-lightblue/70 border border-blue-200 flex justify-between">
+                  <span class="font-bold text-slate-600">Semester</span>
+                  <strong class="text-navy">Semester 1 & 2 (Ganjil / Genap)</strong>
+                </div>
+                <div class="p-3 rounded-2xl bg-lightblue/70 border border-blue-200 flex justify-between">
+                  <span class="font-bold text-slate-600">Fase Pembelajaran</span>
+                  <strong class="text-electric font-mono">Fase E</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-panel rounded-3xl p-6">
+              <span class="px-3 py-1 rounded-full bg-lavender text-violet font-mono text-xs font-bold">2. KURIKULUM YANG DIGUNAKAN</span>
+              <h2 class="text-lg font-extrabold text-navy mt-2 mb-3">Kurikulum Merdeka (CP 2025)</h2>
+              <div class="p-4 rounded-2xl bg-lavender/50 border border-purple-200 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2">
+                <p><strong>Kurikulum Merdeka</strong> berdasarkan Permendikbudristek No. 12 Tahun 2024 sebagaimana diubah dengan Permendikdasmen No. 13 Tahun 2025.</p>
+                <p>Mengacu pada <strong>Keputusan Kepala BSKAP Kemendikdasmen Nomor 046/H/KR/2025</strong> (ditetapkan 16 Juli 2025) tentang Capaian Pembelajaran Pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Capaian Pembelajaran (CP Terbaru 2025) -->
+          <div class="glass-panel rounded-3xl p-6 sm:p-7 space-y-4">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-electric/15 text-electric font-mono text-xs font-bold">3. CAPAIAN PEMBELAJARAN (CP TERBARU 2025)</span>
+              <h2 class="text-xl font-extrabold text-navy mt-2">Mata Pelajaran Informatika — Fase E</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div class="p-5 rounded-2xl bg-lightblue/70 border-2 border-blue-200">
+                <span class="px-2.5 py-0.5 rounded-lg bg-electric text-white font-mono text-[11px] font-bold">ELEMEN 1 • FASE E</span>
+                <h3 class="text-base font-extrabold text-navy mt-2 mb-2">Berpikir Komputasional (Computational Thinking)</h3>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  "Memahami konsep struktur data dan algoritma standar; menerapkan proses komputasi yang dilakukan manusia secara mandiri atau berkelompok untuk mendapatkan data yang berkualitas; menerapkan algoritma dan struktur data standar untuk menghasilkan berbagai solusi dalam menyelesaikan persoalan; menuliskan solusi rancangan program sederhana dalam format pseudocode yang dekat dengan bahasa komputer; memahami model dan menyimulasikan dinamika Input-Process-Output dalam sebuah komputer Von Neumann, serta memahami peran sistem operasi."
+                </p>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-lavender/60 border-2 border-purple-200">
+                <span class="px-2.5 py-0.5 rounded-lg bg-violet text-white font-mono text-[11px] font-bold">ELEMEN 2 • INFORMATIKA</span>
+                <h3 class="text-base font-extrabold text-navy mt-2 mb-2">Algoritma dan Pemrograman</h3>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  "Mengembangkan solusi dari berbagai persoalan dengan membaca bermakna dan menulis teks algoritmik terstruktur (logis, sistematis, bertahap, konvergen, dan linier) menjadi kumpulan instruksi yang dapat dikerjakan orang lain atau komputer, berdasarkan paradigma pemrograman prosedural dengan ukuran dan kompleksitas program yang menaik secara bertahap dan berjenjang, dapat dikerjakan secara mandiri atau berkolaborasi dengan yang lain."
+                </p>
+                <p class="text-[11px] text-violet font-bold mt-2">
+                  Diimplementasikan pada 4 Distrik: Sekuensial, Percabangan (IF-ELSE), Perulangan (FOR/WHILE), dan Flowchart.
+                </p>
+              </div>
+            </div>
+
+            <!-- Tujuan Pembelajaran (TP) -->
+            <div class="pt-3 border-t border-blue-100">
+              <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 font-mono text-xs font-bold">TUJUAN PEMBELAJARAN (TP)</span>
+              <h3 class="text-lg font-extrabold text-navy mt-2 mb-3">Tujuan Pembelajaran yang Ingin Dicapai</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                <div class="p-3.5 rounded-2xl bg-white border border-blue-200">
+                  <strong class="text-electric font-mono block mb-0.5">TP 1 • Sekuensial</strong>
+                  <span class="text-slate-700">Peserta didik mampu memahami konsep algoritma dan menyusun langkah penyelesaian masalah secara sekuensial (logis, terurut, dan tidak ambigu).</span>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-white border border-purple-200">
+                  <strong class="text-violet font-mono block mb-0.5">TP 2 • Percabangan</strong>
+                  <span class="text-slate-700">Peserta didik mampu menganalisis kondisi logika dengan operator perbandingan dan menerapkan struktur percabangan <code class="font-mono">IF-ELSE</code>.</span>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-white border border-cyan-200">
+                  <strong class="text-cyan-700 font-mono block mb-0.5">TP 3 • Perulangan</strong>
+                  <span class="text-slate-700">Peserta didik mampu menerapkan struktur perulangan <code class="font-mono">FOR</code> dan <code class="font-mono">WHILE</code> secara efisien serta mencegah terjadinya <em>infinite loop</em>.</span>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-white border border-emerald-200">
+                  <strong class="text-emerald-700 font-mono block mb-0.5">TP 4 • Flowchart & Pseudocode</strong>
+                  <span class="text-slate-700">Peserta didik mampu memvisualisasikan rancangan algoritma ke dalam diagram alir (<em>flowchart</em>) standar dan format pseudocode sederhana.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Asesmen Pembelajaran -->
+          <div class="glass-panel rounded-3xl p-6 sm:p-7">
+            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-mono text-xs font-bold">4. ASESMEN PEMBELAJARAN</span>
+            <h2 class="text-xl font-extrabold text-navy mt-2 mb-4">Penilaian Terintegrasi dalam Game</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="p-4 rounded-2xl bg-white border-2 border-blue-100">
+                <span class="text-lg">🔍</span>
+                <h3 class="text-sm font-extrabold text-navy mt-1">Asesmen Diagnostik (Awal)</h3>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                  Dilakukan melalui <em>Interactive Checkpoint</em> di tengah Story Mode setiap distrik untuk mengecek pemahaman awal siswa sebelum masuk ke praktik.
+                </p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white border-2 border-purple-100">
+                <span class="text-lg">🛠️</span>
+                <h3 class="text-sm font-extrabold text-navy mt-1">Asesmen Formatif (Proses)</h3>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                  Melalui Misi Interaktif tiap distrik: menyusun urutan sekuensial, mengkalibrasi kondisi IF-ELSE, mengatur parameter Loop, dan memetakan simbol Flowchart.
+                </p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white border-2 border-emerald-200">
+                <span class="text-lg">📝</span>
+                <h3 class="text-sm font-extrabold text-navy mt-1">Asesmen Sumatif (Akhir)</h3>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                  Quiz Challenge 10 soal berbasis <strong>Taksonomi Bloom (C1–C4)</strong> per distrik (KKM skor ≥ 80) serta Final Challenge <em>Logic Core Restoration</em>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. 8 Dimensi Profil Lulusan -->
+          <div class="glass-panel rounded-3xl p-6 sm:p-7">
+            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-mono text-xs font-bold">5. 8 DIMENSI PROFIL LULUSAN (CP 2025)</span>
+            <h2 class="text-xl font-extrabold text-navy mt-2 mb-4">8 Profil Lulusan yang Ingin Dicapai</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${profiles.map(pr => `
+                <div class="p-4 rounded-2xl bg-white border border-blue-100 shadow-sm">
+                  <div class="flex items-center gap-2 mb-1.5">
+                    <span class="w-7 h-7 rounded-lg bg-lightblue flex items-center justify-center text-sm">${pr.icon}</span>
+                    <span class="text-[10px] font-mono font-bold text-electric">PROFIL #${pr.num}</span>
+                  </div>
+                  <h3 class="text-xs sm:text-sm font-extrabold text-navy leading-snug">${pr.title}</h3>
+                  <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">${pr.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ============================================================================
+       16. MASTER RENDER LOOP
+       ============================================================================ */
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function render() {
+      updateHUD();
+      const viewport = document.getElementById('app-viewport');
+      switch (state.screen) {
+        case 'landing':      viewport.innerHTML = renderLanding(); break;
+        case 'register':     viewport.innerHTML = renderRegister(); break;
+        case 'dashboard':    viewport.innerHTML = renderDashboard(); break;
+        case 'story':        viewport.innerHTML = renderStory(); break;
+        case 'mission':      viewport.innerHTML = renderMission(); break;
+        case 'quiz':         viewport.innerHTML = renderQuiz(); break;
+        case 'final':        viewport.innerHTML = renderFinalChallenge(); break;
+        case 'hero':         viewport.innerHTML = renderHeroVictory(); break;
+        case 'achievements': viewport.innerHTML = renderAchievements(); break;
+        case 'curriculum':   viewport.innerHTML = renderCurriculumInfo(); break;
+        case 'multiplayer':  viewport.innerHTML = renderMultiplayer(); break;
+        default:
+          state.screen = 'landing';
+          viewport.innerHTML = renderLanding();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (state.screen === 'mission') initMissionRuntime(state.activeDistrictId);
+      render();
+    });
+  </script>
+</body>
+</html>
